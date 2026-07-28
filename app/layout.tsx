@@ -1,30 +1,31 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost, Parisienne } from "next/font/google";
+import { Fraunces, Karla } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { BulleWhatsapp } from "@/components/BulleWhatsapp";
+import { ReglagesMotion } from "@/components/ReglagesMotion";
+import { noteGoogle } from "@/content/avis";
 import { site } from "@/content/site";
 import "./globals.css";
 
-/* Trois voix, chacune son rôle : le script pour la signature,
-   le serif pour les titres, la linéale pour tout le reste. */
-const display = Cormorant_Garamond({
-  variable: "--font-display",
+/* Deux voix, pas trois.
+   Fraunces pour les titres : ses empattements s'arrondissent
+   quand on pousse l'axe SOFT, et l'axe WONK les fait pencher —
+   c'est de la crème au beurre sortie de la douille.
+   Karla pour le texte : lisible, un peu gauche, jamais bavarde.
+
+   Le script, lui, reste dans le logo. Aucune police manuscrite
+   n'est chargée : imiter sa signature serait la trahir. */
+const titre = Fraunces({
+  variable: "--police-titre",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  axes: ["SOFT", "WONK", "opsz"],
   display: "swap",
 });
 
-const sans = Jost({
-  variable: "--font-sans",
+const texte = Karla({
+  variable: "--police-texte",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const logo = Parisienne({
-  variable: "--font-logo",
-  subsets: ["latin"],
-  weight: "400",
   display: "swap",
 });
 
@@ -74,25 +75,43 @@ const ficheEtablissement = {
     addressCountry: "BE",
   },
   sameAs: [site.reseaux.instagram, site.reseaux.facebook],
+  /* La note est affichée sur la page d'accueil — c'est la
+     condition pour qu'un moteur ait le droit de la reprendre. */
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: noteGoogle.note.replace(",", "."),
+    reviewCount: noteGoogle.nombre,
+    bestRating: 5,
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="fr"
-      className={`${display.variable} ${sans.variable} ${logo.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-creme-50">
+    <html lang="fr" className={`${titre.variable} ${texte.variable} h-full`}>
+      <body className="flex min-h-full flex-col bg-fond text-encre">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ficheEtablissement) }}
         />
-        <Nav />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <BulleWhatsapp />
+
+        {/* Premier arrêt de tabulation : on saute la navigation. */}
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-plaque focus:bg-encre focus:px-5 focus:py-3 focus:text-petit focus:text-plateau"
+        >
+          Aller au contenu
+        </a>
+
+        <ReglagesMotion>
+          <Nav />
+          <main id="contenu" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <BulleWhatsapp />
+        </ReglagesMotion>
       </body>
     </html>
   );

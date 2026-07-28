@@ -1,19 +1,25 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Prestation } from "@/content/prestations";
-import { photosDe } from "@/lib/galerie";
-import { Ambiance } from "./Ambiance";
-import { CadreAttente } from "./CadreAttente";
+import { photosDe, photoPrincipale } from "@/lib/galerie";
 import { DemandeWhatsapp, type Champ } from "./DemandeWhatsapp";
 import { Galerie } from "./Galerie";
-import { Reveal } from "./Reveal";
-import { TitreSection } from "./TitreSection";
+import { Plateau } from "./Plateau";
+import { Pose } from "./Pose";
+import { delaiCascade } from "@/lib/rythme";
+import { Titre } from "./Titre";
+import { typoFr } from "@/lib/typo";
 
 /* ============================================================
    Le gabarit commun aux pages de prestation.
    Les trois univers partagent la même charpente — seul le
    contenu change. Ce qui leur est propre passe par « enPlus ».
+
+   La transgression de la page est ici : la photo d'ouverture
+   sort de la colonne et file jusqu'au bord de l'écran. Le décor
+   déborde toujours du plateau. Une fois par page, pas deux.
    ============================================================ */
+
+const MARGE_GAUCHE = "lg:pl-[max(2rem,calc((100vw-73.75rem)/2+2rem))]";
 
 export function PagePrestation({
   prestation,
@@ -26,101 +32,102 @@ export function PagePrestation({
   enPlus?: ReactNode;
 }) {
   const photos = photosDe(prestation.dossierPhotos);
+  const ouverture = photoPrincipale(photos);
 
   return (
     <>
-      <section className="relative overflow-hidden px-5 pb-16 pt-32 sm:px-8 sm:pt-40">
-        <Ambiance variante={prestation.slug === "mariages" ? "poudre" : "sauge"} />
-
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-          <Reveal>
-            <p className="flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.22em] text-sauge-600">
-              <span className="h-px w-8 bg-or-400" />
-              {prestation.nom}
-            </p>
-            <h1 className="mt-6 font-display text-[clamp(2.4rem,6vw,4rem)] leading-[1.06] text-sauge-900 texte-equilibre">
-              {prestation.titre}
-            </h1>
-            <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-sauge-700 texte-joli">
-              {prestation.intro}
-            </p>
-          </Reveal>
-
-          <Reveal delai={0.12}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(38,64,58,0.45)]">
-              {photos[0] ? (
-                <Image
-                  src={photos[0].src}
-                  alt={prestation.nom}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              ) : (
-                <CadreAttente index={2} className="h-full w-full" />
-              )}
-            </div>
-          </Reveal>
+      {/* ── L'ouverture ─────────────────────────────────────── */}
+      <section className="grid items-end gap-10 pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pt-20">
+        <div className={`px-5 sm:px-8 ${MARGE_GAUCHE}`}>
+          <p className="text-etiquette uppercase text-encre-doux">
+            {typoFr(prestation.nom)}
+          </p>
+          <h1 className="mt-5 max-w-[13ch] text-affiche texte-equilibre">
+            {typoFr(prestation.titre)}
+          </h1>
+          <p className="mt-8 max-w-[54ch] text-corps-l text-encre-doux texte-joli">
+            {typoFr(prestation.intro)}
+          </p>
         </div>
+
+        <Pose className="pl-5 sm:pl-8 lg:pl-0">
+          <Plateau
+            photo={ouverture}
+            priorite
+            /* En grand écran, la hauteur est bornée : sinon un
+               portrait 4/5 qui déborde jusqu'au bord occuperait
+               tout l'écran et le titre passerait sous la ligne
+               de flottaison. */
+            hauteur="aspect-[4/5] lg:aspect-auto lg:h-[30rem]"
+            tailles="(max-width: 1024px) 100vw, 52vw"
+          />
+        </Pose>
       </section>
 
       {/* ── Ce que ça comprend ──────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+      <section className="mx-auto max-w-[73.75rem] px-5 py-24 sm:px-8 sm:py-32">
+        <div className="grid gap-x-16 sm:grid-cols-2">
           {prestation.points.map((point, i) => (
-            <Reveal key={point.titre} delai={i * 0.07}>
-              <div className="border-t border-sauge-200 pt-6">
-                <h2 className="font-display text-2xl text-sauge-900">{point.titre}</h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-sauge-700 texte-joli">
-                  {point.texte}
+            <Pose key={point.titre} delai={delaiCascade(i)}>
+              <div className="ligne-pose py-8">
+                <h2 className="text-t2">{typoFr(point.titre)}</h2>
+                <p className="mt-3 max-w-[52ch] text-corps text-encre-doux texte-joli">
+                  {typoFr(point.texte)}
                 </p>
               </div>
-            </Reveal>
+            </Pose>
           ))}
         </div>
 
         {prestation.reperes ? (
-          <Reveal delai={0.1}>
-            <div className="mt-20 rounded-3xl border border-sauge-100 bg-creme-100 p-8 sm:p-10">
-              <h2 className="font-display text-2xl text-sauge-900">
-                Pour se donner une idée
-              </h2>
-              <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-sauge-600">
-                Des ordres de grandeur, pas des tarifs fermes : le prix dépend
-                surtout du décor et du temps de travail. Le devis, lui, est
-                gratuit et sans engagement.
-              </p>
+          <Pose>
+            <div className="mt-20 bg-plateau px-6 py-10 sm:px-12 sm:py-14">
+              <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+                <div>
+                  <h2 className="text-t2">Pour se donner une idée</h2>
+                  <p className="mt-4 max-w-[42ch] text-corps text-encre-doux texte-joli">
+                    Des ordres de grandeur, pas des tarifs fermes : le prix
+                    dépend surtout du décor et du temps de travail. Le devis, lui,
+                    est gratuit et sans engagement.
+                  </p>
+                </div>
 
-              <dl className="mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
-                {prestation.reperes.map((repere) => (
-                  <div
-                    key={repere.libelle}
-                    className="flex items-baseline justify-between gap-4 border-b border-sauge-200/70 pb-3"
-                  >
-                    <dt className="text-[15px] text-sauge-800">{repere.libelle}</dt>
-                    <dd className="whitespace-nowrap font-display text-lg text-sauge-700">
-                      {repere.prix}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+                <dl>
+                  {prestation.reperes.map((repere) => (
+                    <div
+                      key={repere.libelle}
+                      className="ligne-pose flex items-baseline justify-between gap-6 py-4"
+                    >
+                      <dt className="text-corps-l">{typoFr(repere.libelle)}</dt>
+                      <dd
+                        className="whitespace-nowrap en-titre text-prix"
+                        data-chiffres
+                      >
+                        {repere.prix}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
-          </Reveal>
+          </Pose>
         ) : null}
       </section>
 
       {enPlus}
 
       {/* ── La galerie de l'univers ─────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <TitreSection surtitre="En images" titre="Quelques réalisations" />
-        <div className="mt-14">
+      <section className="mx-auto max-w-[73.75rem] px-5 pb-24 sm:px-8 sm:pb-32">
+        <Titre
+          titre="Quelques réalisations"
+          chapo="Toutes sorties de cet atelier. Elles sont là pour donner des idées, pas pour être refaites à l'identique."
+        />
+        <div className="mt-12">
           <Galerie photos={photos} attendus={6} />
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 pb-24 sm:px-8 sm:pb-32">
+      <section className="mx-auto max-w-[73.75rem] px-5 pb-24 sm:px-8 sm:pb-32">
         <DemandeWhatsapp sujet={prestation.sujetDemande} champs={champs} />
       </section>
     </>

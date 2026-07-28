@@ -1,0 +1,6 @@
+# Ce qui n'a rien à faire dans le déploiement.
+# Le reste est nécessaire à la construction du site.
+
+.git
+node_modules
+.next

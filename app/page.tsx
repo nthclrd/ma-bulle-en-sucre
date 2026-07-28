@@ -1,280 +1,294 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Hero } from "@/components/Hero";
 import { BandeauSaison } from "@/components/BandeauSaison";
-import { TitreSection } from "@/components/TitreSection";
-import { Reveal } from "@/components/Reveal";
-import { Galerie } from "@/components/Galerie";
-import { CadreAttente } from "@/components/CadreAttente";
 import { DemandeWhatsapp } from "@/components/DemandeWhatsapp";
+import { Plaque, LienPose } from "@/components/Plaque";
+import { Plateau } from "@/components/Plateau";
+import { Pose } from "@/components/Pose";
+import { delaiCascade } from "@/lib/rythme";
+import { Titre } from "@/components/Titre";
+import { avis as temoignages, noteGoogle } from "@/content/avis";
 import { prestations } from "@/content/prestations";
-import { photosDe, toutesLesPhotos } from "@/lib/galerie";
+import { lienWhatsapp, site } from "@/content/site";
+import { photosDe, photoPrincipale, type Photo } from "@/lib/galerie";
+import { typoFr } from "@/lib/typo";
+
+/* ============================================================
+   L'ACCUEIL
+   Une seule chose domine : la rangée de plateaux en ouverture.
+   Elle part du bord gauche du texte et file au-delà de l'écran —
+   c'est la transgression de la page, et c'est aussi la promesse :
+   voilà ce qui sort d'ici.
+   ============================================================ */
 
 const ETAPES = [
   {
     titre: "On se parle",
     texte:
-      "Vous m'écrivez sur WhatsApp avec l'occasion, la date et le nombre de convives. Les photos d'inspiration sont les bienvenues.",
+      "Vous m'écrivez sur WhatsApp : l'occasion, la date, le nombre de convives. Les captures d'écran d'inspiration sont les bienvenues.",
   },
   {
     titre: "Je propose",
     texte:
-      "Je reviens vers vous avec une idée de gâteau, les parfums possibles et un prix. On ajuste jusqu'à ce que ce soit juste.",
+      "Je reviens avec une idée de gâteau, les parfums possibles et un prix. On ajuste jusqu'à ce que ce soit juste.",
   },
   {
     titre: "Je pâtisse",
     texte:
-      "Montage et décoration à la main dans mon atelier, dans les jours qui précèdent l'événement. Jamais à l'avance, jamais congelé.",
+      "Montage et décoration à la main, dans les jours qui précèdent. Jamais à l'avance, jamais congelé.",
   },
   {
     titre: "Vous récupérez",
     texte:
-      "Retrait à l'atelier dans une boîte prévue pour le transport, ou livraison sur demande pour les grosses pièces.",
-  },
-];
-
-/* Témoignages réels, publiés par la maison sur ses réseaux. */
-const AVIS = [
-  {
-    texte:
-      "Vous avez parfaitement compris ce que l'on voulait, que ce soit pour le thème ou les moindres détails.",
-    auteur: "Ayyoub & Gaëlle",
-    source: "Mariage",
-  },
-  {
-    texte:
-      "En plus d'être une œuvre d'art visuelle, il était absolument délicieux : les saveurs étaient parfaitement équilibrées.",
-    auteur: "Ayyoub & Gaëlle",
-    source: "Mariage",
-  },
-  {
-    texte:
-      "Tout est au top, avec le sourire, le dialogue et surtout un professionnalisme de haut niveau.",
-    auteur: "Avis client",
-    source: "Facebook",
+      "Retrait à l'atelier, dans une boîte prévue pour le transport. Livraison sur demande pour les grosses pièces.",
   },
 ];
 
 export default function Accueil() {
-  const apercu = toutesLesPhotos().slice(0, 6);
+  /* La rangée d'ouverture : ce qu'elle fait de plus varié, pris
+     dans quatre dossiers. Cinq emplacements quoi qu'il arrive —
+     un dossier vide laisse un plateau en attente, pas un trou.
+
+     En tête, ce qui se trouve dans « hero » : c'est la place
+     réservée à l'image qui doit ouvrir le site. */
+  const rangee: (Photo | undefined)[] = [
+    ...photosDe("hero").slice(0, 1),
+    ...photosDe("gateaux").filter((p) => p.grande).slice(0, 2),
+    ...photosDe("mariages").filter((p) => p.grande).slice(0, 1),
+    ...photosDe("ateliers").filter((p) => p.grande).slice(0, 1),
+  ];
+  while (rangee.length < 5) rangee.push(undefined);
+
+  /* Pour le portrait : une photo d'atelier, de préférence pas
+     celle qui ouvre déjà la page des ateliers. */
+  const photosAtelier = photosDe("ateliers");
+  const portrait =
+    photoPrincipale(photosAtelier.slice(1)) ?? photoPrincipale(photosAtelier);
 
   return (
     <>
-      <Hero photo={photosDe("gateaux")[0]?.src} />
+      {/* ── L'ouverture ─────────────────────────────────────── */}
+      <section className="pt-16 sm:pt-24">
+        <div className="mx-auto max-w-[73.75rem] px-5 sm:px-8">
+          <p className="text-etiquette uppercase text-encre-doux">
+            {site.baseline} · {site.adresse.ville}
+          </p>
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <h1 className="mt-6 max-w-[15ch] text-affiche texte-equilibre">
+            Dites-moi le thème.
+            <br />
+            <span className="text-framboise-700">
+              Je m&rsquo;occupe du reste.
+            </span>
+          </h1>
+
+          <p className="mt-8 max-w-[54ch] text-corps-l text-encre-doux texte-joli">
+            Un prénom en lettres dorées, des dinosaures, une pièce montée perlée
+            pour le jour J : je fabrique ce que vous avez en tête, à la main, à
+            quelques minutes de Liège. Tout commence par un message.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Plaque
+              href={lienWhatsapp(
+                `Bonjour ${site.nom} ! Je vous écris depuis votre site pour une demande de devis.`,
+              )}
+            >
+              Demander un devis
+            </Plaque>
+            <Plaque href="/galerie" interne variante="secondaire">
+              Voir les créations
+            </Plaque>
+          </div>
+        </div>
+
+        {/* La rangée de plateaux — la transgression de la page :
+            elle sort du conteneur et continue au-delà de l'écran. */}
+        <div className="mt-16 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="flex w-max gap-4 px-5 sm:gap-6 sm:px-8 lg:pl-[max(2rem,calc((100vw-73.75rem)/2+2rem))]">
+            {rangee.map((photo, i) => (
+              <li key={photo?.src ?? i} className="w-[62vw] sm:w-[19rem]">
+                <Pose delai={delaiCascade(i)}>
+                  <Plateau
+                    photo={photo}
+                    format="portrait"
+                    priorite={i === 0}
+                    tailles="(max-width: 640px) 62vw, 19rem"
+                  />
+                </Pose>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mx-auto mt-6 max-w-[73.75rem] px-5 sm:px-8">
+          <LienPose href="/galerie" interne>
+            Toute la galerie
+          </LienPose>
+        </div>
+      </section>
+
+      {/* ── L'opération du moment ───────────────────────────── */}
+      <div className="mx-auto mt-24 max-w-[73.75rem] px-5 sm:mt-32 sm:px-8">
         <BandeauSaison />
       </div>
 
-      {/* ── Les prestations ─────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <TitreSection
-          surtitre="Ce que je fais"
+      {/* ── Trois façons de travailler ensemble ─────────────── */}
+      <section className="mx-auto max-w-[73.75rem] px-5 py-24 sm:px-8 sm:py-32">
+        <Titre
           titre="Trois façons de travailler ensemble"
           chapo="Une commande pour une occasion, une pièce pour un mariage, ou un après-midi les mains dans la farine."
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <ul className="mt-14">
           {prestations.map((prestation, i) => {
-            const photo = photosDe(prestation.dossierPhotos)[0];
+            const photo = photoPrincipale(photosDe(prestation.dossierPhotos));
 
             return (
-              <Reveal key={prestation.slug} delai={i * 0.08}>
-                <Link
-                  href={`/${prestation.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-sauge-100 bg-white transition-[transform,box-shadow,border-color] duration-[420ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1.5 hover:border-sauge-200 hover:shadow-[0_30px_60px_-35px_rgba(38,64,58,0.5)]"
-                >
-                  <div className="relative aspect-[5/4] overflow-hidden bg-sauge-50">
-                    {photo ? (
-                      <Image
-                        src={photo.src}
-                        alt={prestation.nom}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.07]"
-                      />
-                    ) : (
-                      <CadreAttente index={i} className="h-full w-full" />
-                    )}
+              <Pose key={prestation.slug} delai={delaiCascade(i)}>
+                <li className="ligne-pose grid items-start gap-8 py-10 lg:grid-cols-[3rem_1fr_18rem] lg:gap-12">
+                  <p
+                    className="en-titre text-t2 text-framboise-700"
+                    data-chiffres
+                    aria-hidden="true"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+
+                  <div>
+                    <h3 className="text-t1">
+                      <Link
+                        href={`/${prestation.slug}`}
+                        className="lien-pose inline-block"
+                      >
+                        {typoFr(prestation.nom)}
+                      </Link>
+                    </h3>
+                    <p className="mt-4 max-w-[52ch] text-corps-l text-encre-doux texte-joli">
+                      {typoFr(prestation.resume)}
+                    </p>
+                    <p className="mt-6">
+                      <LienPose href={`/${prestation.slug}`} interne>
+                        Voir la page
+                      </LienPose>
+                    </p>
                   </div>
 
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="font-display text-2xl text-sauge-900">
-                      {prestation.nom}
-                    </h3>
-                    <p className="mt-3 flex-1 text-[15px] leading-relaxed text-sauge-700 texte-joli">
-                      {prestation.resume}
-                    </p>
-                    <span className="mt-6 inline-flex items-center gap-2 font-sans text-[13px] text-sauge-600 transition-colors duration-200 group-hover:text-sauge-900">
-                      En savoir plus
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="h-3.5 w-3.5 transition-transform duration-[420ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-1"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      >
-                        <path d="M5 12h13M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
+                  <Plateau
+                    photo={photo}
+                    format="carre"
+                    legende={false}
+                    tailles="(max-width: 1024px) 100vw, 18rem"
+                  />
+                </li>
+              </Pose>
             );
           })}
-        </div>
+        </ul>
       </section>
 
       {/* ── Le déroulé ──────────────────────────────────────── */}
-      <section className="border-y border-sauge-100 bg-creme-100">
-        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-          <TitreSection
-            surtitre="Comment ça se passe"
-            titre="De la première idée au jour J"
-            chapo="Comptez deux à trois semaines entre notre premier échange et le retrait. Davantage pour un mariage."
-          />
+      <section className="mx-auto max-w-[73.75rem] px-5 pb-24 sm:px-8 sm:pb-32">
+        <Titre
+          titre="De la première idée au jour J"
+          chapo={`Comptez ${site.delaiCommande} entre notre premier échange et le retrait. Davantage pour un mariage.`}
+        />
 
-          <ol className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {ETAPES.map((etape, i) => (
-              <Reveal key={etape.titre} delai={i * 0.08}>
-                <li className="relative">
-                  <span className="font-display text-5xl text-sauge-200">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 font-display text-xl text-sauge-900">
-                    {etape.titre}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-sauge-700 texte-joli">
-                    {etape.texte}
-                  </p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+        <ol className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+          {ETAPES.map((etape, i) => (
+            <Pose key={etape.titre} delai={delaiCascade(i)}>
+              <li className="ligne-pose py-7">
+                <p
+                  className="en-titre text-prix text-framboise-700"
+                  data-chiffres
+                  aria-hidden="true"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-3 text-t3">{etape.titre}</h3>
+                <p className="mt-2 text-corps text-encre-doux texte-joli">
+                  {typoFr(etape.texte)}
+                </p>
+              </li>
+            </Pose>
+          ))}
+        </ol>
       </section>
 
       {/* ── La personne derrière ────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(38,64,58,0.45)]">
-              <Image
-                src="/photos/ateliers/02-lissage-dans-l-atelier.jpg"
-                alt="Ma Bulle en Sucre au travail dans son atelier"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
+      <section className="mx-auto max-w-[73.75rem] px-5 pb-24 sm:px-8 sm:pb-32">
+        <div className="grid items-end gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <Pose>
+            <Plateau
+              photo={portrait}
+              format="portrait"
+              tailles="(max-width: 1024px) 100vw, 45vw"
+            />
+          </Pose>
 
-          <Reveal delai={0.1}>
-            <p className="flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.2em] text-sauge-600">
-              <span className="h-px w-8 bg-or-400" />
-              Cake designer
-            </p>
-            <h2 className="mt-5 font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-[1.1] text-sauge-900 texte-equilibre">
-              Créations gourmandes pour vos plus beaux moments
+          <div className="ligne-pose pt-6">
+            <h2 className="max-w-[15ch] text-t1 texte-equilibre">
+              Moi, c&rsquo;est Katty. L&rsquo;atelier, c&rsquo;est ma cuisine
             </h2>
-            <div className="mt-6 space-y-4 text-[16px] leading-relaxed text-sauge-700 texte-joli">
+
+            <div className="mt-6 max-w-[54ch] space-y-4 text-corps-l text-encre-doux texte-joli">
               <p>
-                Derrière Ma Bulle en Sucre, il y a un atelier à Hermalle-sous-Argenteau,
-                une poche à douille rarement posée, et l'idée qu'un gâteau raté n'existe
-                pas — il existe des gâteaux qu'on recommence.
+                Les ronds vert d&rsquo;eau et la colline rose derrière mes
+                gâteaux, c&rsquo;est mon mur. Je l&rsquo;ai peint pour que mes
+                photos aient toutes le même fond, et il est devenu le décor de
+                presque tout ce que je publie.
               </p>
               <p>
-                Tout est fait maison, à la main, sans rien de congelé ni d'industriel.
-                Pas d'images générées, pas de décors achetés tout faits : ce que vous
-                voyez sur ce site est sorti de cet atelier.
+                Je publie une pièce presque tous les jours ouvrés depuis
+                <span data-chiffres> cinq ans</span>. Tout est monté et décoré
+                ici, à la main, dans les jours qui précèdent votre fête. Rien
+                n&rsquo;est préparé à l&rsquo;avance, rien n&rsquo;est congelé,
+                rien n&rsquo;est acheté tout fait.
               </p>
             </div>
 
-            <dl className="mt-9 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
-              <Chiffre valeur="1 087" libelle="créations partagées" />
-              <Chiffre valeur="30" libelle="avis, tous positifs" />
-              <Chiffre valeur="100 %" libelle="fait main" />
-            </dl>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── Aperçu de la galerie ────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <TitreSection
-            surtitre="Les créations"
-            titre="Un aperçu de l'atelier"
-            chapo="Chaque pièce est unique — celles-ci sont là pour donner des idées, pas pour être reproduites à l'identique."
-          />
-          <Reveal delai={0.1}>
-            <Link
-              href="/galerie"
-              className="lien-souligne shrink-0 font-sans text-[14px] text-sauge-700 hover:text-sauge-900"
-            >
-              Toute la galerie
-            </Link>
-          </Reveal>
-        </div>
-
-        <div className="mt-14">
-          <Galerie photos={apercu} attendus={6} />
-        </div>
-      </section>
-
-      {/* ── Les avis ────────────────────────────────────────── */}
-      <section className="border-y border-sauge-100 bg-sauge-800">
-        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-          <Reveal>
-            <p className="flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.2em] text-sauge-300">
-              <span className="h-px w-8 bg-or-400" />
-              Ce qu'on en dit
+            <p className="mt-8">
+              <LienPose href="/ateliers" interne>
+                Venir y passer un après-midi
+              </LienPose>
             </p>
-            <h2 className="mt-5 max-w-xl font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-[1.1] text-creme-50">
-              Trente avis, et pas un seul mauvais
-            </h2>
-          </Reveal>
-
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {AVIS.map((avis, i) => (
-              <Reveal key={avis.texte} delai={i * 0.08}>
-                <figure className="flex h-full flex-col rounded-3xl border border-sauge-700 bg-sauge-900/40 p-8">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-7 w-7 text-or-400"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M9.5 5C6.5 6.5 4.5 9.5 4.5 13v6h7v-7h-3c0-2 1-3.5 2.5-4.5zm10 0c-3 1.5-5 4.5-5 8v6h7v-7h-3c0-2 1-3.5 2.5-4.5z" />
-                  </svg>
-                  <blockquote className="mt-5 flex-1 font-display text-xl leading-relaxed text-creme-100 texte-joli">
-                    « {avis.texte} »
-                  </blockquote>
-                  <figcaption className="mt-6 font-sans text-[12px] uppercase tracking-[0.14em] text-sauge-300">
-                    {avis.auteur} · {avis.source}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
 
+      {/* ── Les avis ────────────────────────────────────────── */}
+      <section className="mx-auto max-w-[73.75rem] px-5 pb-24 sm:px-8 sm:pb-32">
+        <Titre
+          titre={
+            <>
+              <span data-chiffres>{noteGoogle.note}</span> sur 5, sur{" "}
+              <span data-chiffres>{noteGoogle.nombre}</span> avis
+            </>
+          }
+          aparte={
+            <LienPose href={noteGoogle.lien}>Lire les avis sur Google</LienPose>
+          }
+        />
+
+        <ul className="mt-12">
+          {temoignages.map((avis, i) => (
+            <Pose key={avis.texte} delai={delaiCascade(i)}>
+              <li className="ligne-pose grid gap-4 py-9 lg:grid-cols-[1fr_14rem] lg:items-baseline lg:gap-12">
+                <blockquote className="ponctuation-pendante max-w-[46ch] text-t2 texte-joli">
+                  «&#8239;{typoFr(avis.texte)}&#8239;»
+                </blockquote>
+                <p className="text-etiquette uppercase text-encre-doux lg:text-right">
+                  {avis.auteur} · {avis.source}
+                </p>
+              </li>
+            </Pose>
+          ))}
+        </ul>
+      </section>
+
       {/* ── La demande ──────────────────────────────────────── */}
-      <section className="mx-auto max-w-4xl px-5 py-24 sm:px-8 sm:py-32">
+      <section className="mx-auto max-w-[73.75rem] px-5 pb-24 sm:px-8 sm:pb-32">
         <DemandeWhatsapp sujet="une commande" />
       </section>
     </>
-  );
-}
-
-function Chiffre({ valeur, libelle }: { valeur: string; libelle: string }) {
-  return (
-    <div>
-      <dt className="font-display text-3xl text-sauge-800">{valeur}</dt>
-      <dd className="mt-1 font-sans text-[13px] leading-snug text-sauge-600">
-        {libelle}
-      </dd>
-    </div>
   );
 }

@@ -1,36 +1,34 @@
-import Link from "next/link";
-import { Ambiance } from "@/components/Ambiance";
+import { BulleAuTrait } from "@/components/CadreAttente";
+import { Plaque } from "@/components/Plaque";
+
+/* ============================================================
+   LA PAGE INTROUVABLE
+   Un plateau vide au milieu de la page. Le vocabulaire du site,
+   pris au mot : ici, il n'y a rien de posé.
+   ============================================================ */
 
 export default function Introuvable() {
   return (
-    <section className="relative flex min-h-[70vh] items-center overflow-hidden px-5 py-32 sm:px-8">
-      <Ambiance />
+    <section className="mx-auto flex min-h-[62vh] max-w-[73.75rem] items-center px-5 py-24 sm:px-8">
+      <div className="socle mx-auto w-full max-w-xl px-8 py-20 text-center">
+        <BulleAuTrait className="mx-auto h-16 w-16 text-trait-fort" />
 
-      <div className="mx-auto max-w-lg text-center">
-        <p className="font-[family-name:var(--font-logo)] text-5xl text-sauge-300">
-          Oups
-        </p>
-        <h1 className="mt-6 font-display text-4xl text-sauge-900 sm:text-5xl">
-          Cette page a fondu
+        <h1 className="mt-8 text-t1 texte-equilibre">
+          Il n&rsquo;y a rien sur ce plateau
         </h1>
-        <p className="mt-5 text-[16px] leading-relaxed text-sauge-700 texte-joli">
-          Elle a peut-être changé d'adresse, ou n'a jamais existé. En attendant,
-          la galerie est toujours là.
+
+        <p className="mx-auto mt-5 max-w-[42ch] text-corps-l text-encre-doux texte-joli">
+          La page que vous cherchez a changé d&rsquo;adresse, ou n&rsquo;a jamais
+          existé. La galerie, elle, est toujours pleine.
         </p>
 
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link
-            href="/"
-            className="lueur-survol rounded-full bg-sauge-700 px-6 py-3.5 font-sans text-[14px] text-creme-50 transition-colors duration-200 hover:bg-sauge-800"
-          >
-            Retour à l'accueil
-          </Link>
-          <Link
-            href="/galerie"
-            className="rounded-full border border-sauge-300 px-6 py-3.5 font-sans text-[14px] text-sauge-800 transition-colors duration-200 hover:border-sauge-500 hover:bg-sauge-50"
-          >
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Plaque href="/galerie" interne>
             Voir la galerie
-          </Link>
+          </Plaque>
+          <Plaque href="/" interne variante="secondaire">
+            Retour à l&rsquo;accueil
+          </Plaque>
         </div>
       </div>
     </section>

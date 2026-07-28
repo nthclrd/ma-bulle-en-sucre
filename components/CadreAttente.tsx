@@ -1,57 +1,44 @@
 /* ============================================================
-   Le cadre d'attente.
+   LE CADRE D'ATTENTE
    Tant qu'une photo n'a pas été déposée dans public/photos/, on
    affiche ceci plutôt qu'un trou. Un site sans photos doit avoir
    l'air d'un site qui attend ses photos, pas d'un site cassé.
 
+   Il reprend le plateau vide et la bulle au trait : c'est le
+   même vocabulaire que le reste du site, en creux.
    Il disparaît de lui-même dès que le dossier se remplit.
    ============================================================ */
 
-const TEINTES = [
-  ["#e2f0ea", "#c4e1d6"],
-  ["#f7e3e3", "#edc7c7"],
-  ["#faf6ee", "#e8dbc4"],
-  ["#e7f2ed", "#9ccbba"],
-] as const;
-
-export function CadreAttente({
-  index = 0,
-  legende,
-  className = "",
-}: {
-  index?: number;
-  legende?: string;
-  className?: string;
-}) {
-  const [clair, fonce] = TEINTES[index % TEINTES.length];
-  const rotation = (index * 37) % 360;
-
+export function CadreAttente({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`relative flex items-center justify-center overflow-hidden ${className}`}
-      style={{
-        background: `linear-gradient(${rotation}deg, ${clair} 0%, ${fonce} 100%)`,
-      }}
-      aria-hidden={!legende}
+      className={`flex flex-col items-center justify-center gap-3 border border-dashed border-trait-fort bg-fond ${className}`}
     >
-      {/* Une bulle, comme dans le logo. */}
-      <svg
-        viewBox="0 0 120 120"
-        className="h-16 w-16 opacity-45"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        style={{ color: "var(--color-sauge-700)" }}
-      >
-        <circle cx="60" cy="60" r="34" />
-        <circle cx="48" cy="48" r="7" fill="currentColor" stroke="none" opacity="0.5" />
-      </svg>
-
-      {legende ? (
-        <span className="absolute bottom-3 left-4 right-4 truncate font-sans text-[11px] uppercase tracking-[0.18em] text-sauge-700/70">
-          {legende}
-        </span>
-      ) : null}
+      <BulleAuTrait className="h-12 w-12 text-trait-fort" />
+      <span className="text-etiquette uppercase text-encre-doux">
+        Photo à venir
+      </span>
     </div>
+  );
+}
+
+/* La bulle du logo, redessinée au trait — le même monogramme que
+   le favicon, en creux. Sert de marque des états vides. */
+export function BulleAuTrait({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <circle cx="24" cy="24" r="17" strokeWidth="1" />
+      <path
+        d="M14.6 19.8a10.4 10.4 0 0 1 5.6-5.4"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Ambiance } from "@/components/Ambiance";
-import { CadreAttente } from "@/components/CadreAttente";
 import { DemandeWhatsapp, CHAMPS_LIBRE } from "@/components/DemandeWhatsapp";
-import { Reveal } from "@/components/Reveal";
-import { TitreSection } from "@/components/TitreSection";
+import { Pastille } from "@/components/Pastille";
+import { Plaque } from "@/components/Plaque";
+import { Plateau } from "@/components/Plateau";
+import { Pose } from "@/components/Pose";
+import { delaiCascade } from "@/lib/rythme";
+import { Titre } from "@/components/Titre";
 import { lienWhatsapp, site } from "@/content/site";
 import { dateEnFrancais, joursAvant } from "@/lib/dates";
 import { photoExiste } from "@/lib/galerie";
-import { saisonAlAffiche, saisons } from "@/lib/saisons";
+import { saisonAlAffiche, saisons, type Saison } from "@/lib/saisons";
+import { typoFr } from "@/lib/typo";
 
 export const metadata: Metadata = {
   title: "La boutique du moment",
@@ -28,86 +30,71 @@ export default function PageBoutique() {
 
   return (
     <>
-      <section className="relative overflow-hidden px-5 pb-12 pt-32 sm:px-8 sm:pt-40">
-        <Ambiance variante="poudre" />
-
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <p className="flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.22em] text-sauge-600">
-              <span className="h-px w-8 bg-or-400" />
-              Boutique du moment
-            </p>
-            <h1 className="mt-6 max-w-2xl font-display text-[clamp(2.4rem,6vw,4rem)] leading-[1.06] text-sauge-900 texte-equilibre">
-              Les créations qui ne durent qu'une saison
-            </h1>
-            <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-sauge-700 texte-joli">
-              Quelques semaines par an, l'atelier change de décor. Ces créations
-              n'existent que pendant leur fenêtre — après, il faut attendre
-              l'année suivante.
-            </p>
-          </Reveal>
-        </div>
+      <section className="mx-auto max-w-[73.75rem] px-5 pb-16 pt-16 sm:px-8 sm:pt-24">
+        <p className="text-etiquette uppercase text-encre-doux">
+          Boutique du moment
+        </p>
+        <h1 className="mt-6 max-w-[14ch] text-affiche texte-equilibre">
+          Ce qui ne dure qu&rsquo;une saison
+        </h1>
+        <p className="mt-8 max-w-[54ch] text-corps-l text-encre-doux texte-joli">
+          Quelques semaines par an, l&rsquo;atelier change de décor. Ces
+          créations n&rsquo;existent que pendant leur fenêtre — après, il faut
+          attendre l&rsquo;année suivante.
+        </p>
       </section>
 
       {affiche ? (
-        <SaisonEnTete
-          saison={affiche.saison}
-          enCours={affiche.enCours}
-          photoDisponible={photoExiste(affiche.saison.photo)}
-        />
+        <SaisonEnTete saison={affiche.saison} enCours={affiche.enCours} />
       ) : null}
 
       {aVenir.length > 0 ? (
-        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-          <TitreSection
-            surtitre="Le reste de l'année"
-            titre="Ce qui arrive ensuite"
+        <section className="mx-auto max-w-[73.75rem] px-5 py-24 sm:px-8 sm:py-32">
+          <Titre
+            titre="Le reste de l'année"
             chapo="Notez les dates : les commandes de saison ferment tôt, parce que tout est fait à la main."
           />
 
-          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12">
             {aVenir.map((saison, i) => {
               const jours = joursAvant(saison.du);
 
               return (
-                <Reveal key={saison.id} delai={i * 0.07}>
-                  <li
-                    className="flex h-full flex-col rounded-3xl border p-7 transition-transform duration-[420ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1"
-                    style={{
-                      backgroundColor: saison.accentClair,
-                      borderColor: `${saison.accent}33`,
-                    }}
-                  >
-                    <p
-                      className="font-sans text-[11px] uppercase tracking-[0.18em]"
-                      style={{ color: saison.accent }}
-                    >
+                <Pose key={saison.id} delai={delaiCascade(i)}>
+                  <li className="ligne-pose grid gap-3 py-8 lg:grid-cols-[12rem_1fr_14rem] lg:items-baseline lg:gap-12">
+                    <p className="flex items-center gap-2.5 text-etiquette uppercase text-encre-doux">
+                      <Pastille couleur={saison.accent} />
                       {saison.nom}
                     </p>
-                    <h3 className="mt-3 font-display text-2xl text-sauge-900">
-                      {saison.titre}
-                    </h3>
-                    <p className="mt-3 flex-1 text-[14px] leading-relaxed text-sauge-800/80 texte-joli">
-                      {saison.description}
-                    </p>
-                    <p className="mt-6 font-sans text-[13px] text-sauge-700">
+
+                    <div>
+                      <h3 className="text-t2">{typoFr(saison.titre)}</h3>
+                      <p className="mt-2 max-w-[54ch] text-corps text-encre-doux texte-joli">
+                        {typoFr(saison.description)}
+                      </p>
+                    </div>
+
+                    <p
+                      className="text-petit text-encre-doux lg:text-right"
+                      data-chiffres
+                    >
                       Du {dateEnFrancais(saison.du, false)} au{" "}
                       {dateEnFrancais(saison.au)}
                       {jours > 0 ? (
-                        <span className="block text-sauge-600">
-                          Dans {jours} jour{jours > 1 ? "s" : ""}
+                        <span className="block">
+                          dans {jours} jour{jours > 1 ? "s" : ""}
                         </span>
                       ) : null}
                     </p>
                   </li>
-                </Reveal>
+                </Pose>
               );
             })}
           </ul>
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-4xl px-5 pb-24 sm:px-8 sm:pb-32">
+      <section className="mx-auto max-w-[73.75rem] px-5 pb-24 sm:px-8 sm:pb-32">
         <DemandeWhatsapp
           sujet="une commande de saison"
           champs={CHAMPS_LIBRE}
@@ -119,112 +106,133 @@ export default function PageBoutique() {
   );
 }
 
+/* ============================================================
+   L'opération en tête d'affiche.
+   L'accent de saison n'apparaît qu'en formes : la bande du haut,
+   la pastille, le filet. Jamais en texte, jamais en fond de
+   bouton — trois des six couleurs du fichier échoueraient au
+   contraste. Voir BRANDING.md, « les six accents saisonniers ».
+   ============================================================ */
 function SaisonEnTete({
   saison,
   enCours,
-  photoDisponible,
 }: {
-  saison: (typeof saisons)[number];
+  saison: Saison;
   enCours: boolean;
-  photoDisponible: boolean;
 }) {
   const jours = joursAvant(saison.du);
+  const photo = photoExiste(saison.photo)
+    ? {
+        src: `/photos/${saison.photo}`,
+        legende: saison.titre,
+        categorie: "saisons",
+        format: "portrait" as const,
+        grande: true,
+      }
+    : undefined;
 
   return (
-    <section className="px-5 pb-8 sm:px-8">
-      <Reveal>
-        <div
-          className="mx-auto max-w-6xl overflow-hidden rounded-[2.5rem]"
-          style={{ backgroundColor: saison.accentClair }}
-        >
-          <div className="grid gap-0 lg:grid-cols-[1fr_0.85fr]">
-            <div className="p-8 sm:p-12">
-              <p
-                className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-sans text-[11px] uppercase tracking-[0.16em] text-creme-50"
-                style={{ backgroundColor: saison.accent }}
-              >
+    <section className="mx-auto max-w-[73.75rem] px-5 sm:px-8">
+      <Pose>
+        <div style={{ backgroundColor: saison.accentClair }}>
+          <div
+            aria-hidden="true"
+            className="h-1 w-full"
+            style={{ backgroundColor: saison.accent }}
+          />
+
+          <div className="grid gap-10 px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+            <div>
+              <p className="flex items-center gap-2.5 text-etiquette uppercase text-encre-doux">
+                <Pastille couleur={saison.accent} />
                 {enCours ? "Commandes ouvertes" : "Bientôt"}
               </p>
 
-              <h2 className="mt-6 font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-tight text-sauge-900">
-                {saison.titre}
+              <h2 className="mt-4 max-w-[14ch] text-t1 texte-equilibre">
+                {typoFr(saison.titre)}
               </h2>
 
-              <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-sauge-800/85 texte-joli">
-                {saison.description}
+              <div
+                aria-hidden="true"
+                className="mt-5 h-px w-16"
+                style={{ backgroundColor: saison.accent }}
+              />
+
+              <p className="mt-5 max-w-[54ch] text-corps-l text-encre-doux texte-joli">
+                {typoFr(saison.description)}
               </p>
 
-              <p className="mt-6 font-sans text-[13px] text-sauge-700">
+              <p className="mt-6 text-corps" data-chiffres>
                 {enCours ? (
                   <>
                     Dernier jour pour commander :{" "}
-                    <strong className="font-medium">
+                    <strong className="font-semibold">
                       {dateEnFrancais(saison.limiteCommande)}
                     </strong>
+                    .
                   </>
                 ) : (
                   <>
                     Ouverture le{" "}
-                    <strong className="font-medium">
+                    <strong className="font-semibold">
                       {dateEnFrancais(saison.du)}
                     </strong>
-                    {jours > 0 ? ` — dans ${jours} jour${jours > 1 ? "s" : ""}` : null}
+                    {jours > 0 ? (
+                      <>
+                        {" "}
+                        — dans {jours} jour{jours > 1 ? "s" : ""}
+                      </>
+                    ) : null}
+                    .
                   </>
                 )}
               </p>
 
-              <ul className="mt-9 space-y-3">
+              <ul className="mt-10">
                 {saison.produits.map((produit) => (
                   <li
                     key={produit.nom}
-                    className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl bg-creme-50/70 px-5 py-4"
+                    className="ligne-pose flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 py-5"
                   >
                     <div className="min-w-0">
-                      <p className="font-sans text-[15px] text-sauge-900">
-                        {produit.nom}
-                      </p>
-                      <p className="mt-0.5 font-sans text-[13px] text-sauge-600">
-                        {produit.detail}
+                      <p className="text-corps-l">{typoFr(produit.nom)}</p>
+                      <p className="mt-1 text-petit text-encre-doux">
+                        {typoFr(produit.detail)}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                      <span className="whitespace-nowrap font-display text-lg text-sauge-800">
+                    <div className="flex items-center gap-6">
+                      {/* Largeur minimale + chiffres tabulaires :
+                          la colonne de prix s'aligne. */}
+                      <span
+                        className="min-w-[6.5rem] whitespace-nowrap text-right en-titre text-prix"
+                        data-chiffres
+                      >
                         {produit.prix}
                       </span>
-                      <a
+                      <Plaque
                         href={lienWhatsapp(
-                          `Bonjour ${site.nom} ! Je souhaite commander « ${produit.nom} » de votre collection ${saison.nom}.`,
+                          `Bonjour ${site.nom} ! Je souhaite commander « ${typoFr(produit.nom)} » de votre collection ${saison.nom}.`,
                         )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="whitespace-nowrap rounded-full px-4 py-2 font-sans text-[13px] font-medium text-creme-50 transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5"
-                        style={{ backgroundColor: saison.accent }}
+                        className="whitespace-nowrap"
                       >
                         Commander
-                      </a>
+                      </Plaque>
                     </div>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="relative min-h-[280px] lg:min-h-full">
-              {photoDisponible ? (
-                <Image
-                  src={`/photos/${saison.photo}`}
-                  alt={saison.titre}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              ) : (
-                <CadreAttente index={1} className="h-full w-full" />
-              )}
-            </div>
+            <Plateau
+              photo={photo}
+              format="portrait"
+              legende={false}
+              tailles="(max-width: 1024px) 100vw, 40vw"
+            />
           </div>
         </div>
-      </Reveal>
+      </Pose>
     </section>
   );
 }

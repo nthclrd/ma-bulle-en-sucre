@@ -1,101 +1,235 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Ma Bulle en Sucre — design tokens
-   Palette tirée du logo : aquarelle vert d'eau, crème, or doux.
+   MA BULLE EN SUCRE — les jetons de design
+   Toutes les valeurs viennent de BRANDING.md. Si une valeur
+   manque ici, elle n'existe pas : on ne l'improvise pas dans un
+   composant.
+
+   L'idée directrice : « rien ne flotte, tout est posé ».
+   D'où l'absence totale d'ombre portée et la présence, partout,
+   de lignes de pose et de socles.
    ============================================================ */
 
 @theme {
-  /* Vert sauge / eau — la couleur de marque */
-  --color-sauge-50: #f3f9f6;
-  --color-sauge-100: #e2f0ea;
-  --color-sauge-200: #c4e1d6;
-  --color-sauge-300: #9ccbba;
-  --color-sauge-400: #6faf99;
-  --color-sauge-500: #4f947e;
-  --color-sauge-600: #3c7765;
-  --color-sauge-700: #325f53;
-  --color-sauge-800: #2b4c44;
-  --color-sauge-900: #26403a;
+  /* ── Couleur ─────────────────────────────────────────────
+     Échantillonnée sur les photos de l'atelier, pas sur le
+     logo. Le vert du logo vit dans sa réserve (voir .disque-logo)
+     et n'entre pas dans la palette.
+     ──────────────────────────────────────────────────────── */
 
-  /* Crème / papier */
-  --color-creme-50: #fdfbf7;
-  --color-creme-100: #faf6ee;
-  --color-creme-200: #f3ebdc;
-  --color-creme-300: #e8dbc4;
+  /* Le papier sucre — fond de toutes les pages */
+  --color-fond: #f9f3eb;
 
-  /* Or champagne — accents rares */
-  --color-or-300: #e0c98f;
-  --color-or-400: #c9a961;
-  --color-or-500: #ad8c47;
+  /* Le blanc du cake board — surfaces posées, réservé */
+  --color-plateau: #ffffff;
 
-  /* Rose poudré — accent gourmand */
-  --color-poudre-200: #f7e3e3;
-  --color-poudre-300: #edc7c7;
-  --color-poudre-400: #dda3a3;
-  --color-poudre-600: #8e5262;
+  /* Encre : noir chaud à dominante framboise. 14,68 sur le fond */
+  --color-encre: #2a1d22;
+  --color-encre-doux: #5e4b50; /* 7,33 — texte secondaire */
 
-  --color-encre: #24352f;
+  /* Framboise : la crème au beurre mesurée sur les photos 07 et 12 */
+  --color-framboise-100: #fbe9ec;
+  --color-framboise-300: #efa9b8;
+  --color-framboise-500: #d1607a; /* graphique seulement */
+  --color-framboise-700: #a62a4c; /* 6,23 — couleur de marque */
+  --color-framboise-800: #8c1f3e; /* 8,00 — état actif */
 
-  --font-display: var(--font-display), ui-serif, Georgia, serif;
-  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Or : le lettrage acrylique posé sur les gâteaux. Rare. */
+  --color-or-400: #c9a961; /* filets et pastilles, jamais de texte */
+  --color-or-700: #8a6b2a; /* 4,52 — un mot par page, 16 px mini */
 
-  /* Motion : personnalité Premium.
-     Une seule courbe signature pour 80% des animations. */
-  --ease-signature: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-entree: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --ease-sortie: cubic-bezier(0.3, 0, 1, 1);
-  --ease-tendre: cubic-bezier(0.34, 1.3, 0.64, 1);
+  /* Filets */
+  --color-trait: #e4d9ce;
+  --color-trait-fort: #c9b9ac;
 
-  /* Palette de durées : rapide / standard / lent */
-  --duree-rapide: 180ms;
-  --duree-standard: 420ms;
-  --duree-lente: 720ms;
+  /* Le vert du logo — n'existe QUE dans le disque réservé */
+  --color-reserve-logo: #ffffff;
+
+  /* ── Typographie ─────────────────────────────────────────
+     Fraunces pour les titres (SOFT 80, WONK 1 : des empattements
+     bombés, comme la crème sortie de la douille).
+     Karla pour le texte.
+     ──────────────────────────────────────────────────────── */
+  --font-titre: var(--police-titre), ui-serif, Georgia, serif;
+  --font-texte: var(--police-texte), ui-sans-serif, system-ui, sans-serif;
+
+  --text-affiche: clamp(2.75rem, 7.2vw, 5.25rem);
+  --text-affiche--line-height: 0.96;
+  --text-affiche--letter-spacing: -0.035em;
+
+  --text-t1: clamp(2.1rem, 4.6vw, 3.4rem);
+  --text-t1--line-height: 1;
+  --text-t1--letter-spacing: -0.028em;
+
+  --text-t2: clamp(1.5rem, 2.4vw, 1.875rem);
+  --text-t2--line-height: 1.12;
+  --text-t2--letter-spacing: -0.018em;
+
+  --text-t3: 1.0625rem;
+  --text-t3--line-height: 1.3;
+  --text-t3--letter-spacing: -0.005em;
+
+  --text-corps-l: 1.0625rem;
+  --text-corps-l--line-height: 1.62;
+
+  --text-corps: 0.9375rem;
+  --text-corps--line-height: 1.65;
+
+  --text-petit: 0.8125rem;
+  --text-petit--line-height: 1.5;
+
+  --text-etiquette: 0.6875rem;
+  --text-etiquette--line-height: 1.2;
+  --text-etiquette--letter-spacing: 0.14em;
+
+  --text-date: 2.75rem;
+  --text-date--line-height: 0.9;
+  --text-date--letter-spacing: -0.03em;
+
+  --text-prix: 1.125rem;
+  --text-prix--line-height: 1;
+  --text-prix--letter-spacing: -0.01em;
+
+  /* ── Rythme ──────────────────────────────────────────────
+     Multiples de 4, rythme de 8. Rien entre les crans.
+     ──────────────────────────────────────────────────────── */
+  --radius-plaque: 6px;
+
+  /* ── Motion ──────────────────────────────────────────────
+     Une seule courbe : le geste de la main qui dépose le
+     carton sur la table. Départ vif, freinage long, arrêt net.
+     ──────────────────────────────────────────────────────── */
+  --ease-pose: cubic-bezier(0.16, 0.84, 0.24, 1);
+
+  --duree-vif: 160ms;
+  --duree-pose: 380ms;
+  --duree-ample: 620ms;
 }
 
-:root {
-  --background: var(--color-creme-50);
-  --foreground: var(--color-encre);
-}
+/* ============================================================
+   Base
+   ============================================================ */
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    /* « clip » plutôt que « hidden » : les débordements assumés
+       ne créent pas de barre horizontale, et la navigation
+       collante continue de coller. */
+    overflow-x: clip;
   }
 
   body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    font-feature-settings: "kern", "liga";
+    background: var(--color-fond);
+    color: var(--color-encre);
+    font-family: var(--font-texte);
+    font-size: var(--text-corps);
+    line-height: 1.65;
+    font-feature-settings: "kern", "liga", "calt";
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Les titres portent les axes variables de Fraunces : des
+     empattements arrondis (SOFT) et un peu de travers (WONK). */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-titre);
+    font-variation-settings: "SOFT" 80, "WONK" 1;
+    font-weight: 400;
+  }
+
+  /* Les prix, les dates et les compteurs s'alignent en colonne. */
+  [data-chiffres] {
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
-    background: var(--color-sauge-200);
-    color: var(--color-sauge-900);
+    background: var(--color-framboise-100);
+    color: var(--color-framboise-800);
   }
 
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+  /* Le focus est dessiné, jamais laissé au navigateur. */
+  :focus-visible {
+    outline: 2px solid var(--color-framboise-700);
+    outline-offset: 3px;
+    border-radius: 3px;
   }
 }
 
+/* ============================================================
+   Utilitaires — l'idée directrice, en CSS
+   ============================================================ */
+
 @layer utilities {
-  /* Filet doré fin — sépare sans peser */
-  .filet-or {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-or-400) 20%,
-      var(--color-or-400) 80%,
-      transparent
-    );
+  /* Le caractère de titre avec ses axes variables, utilisable
+     ailleurs que dans un <h1>-<h4> : prix, numéros, nom de la
+     maison. Sans cette classe, Fraunces perdrait ses empattements
+     bombés et son léger travers. */
+  .en-titre {
+    font-family: var(--font-titre);
+    font-variation-settings: "SOFT" 80, "WONK" 1;
+  }
+
+  /* La ligne de pose : le filet sur lequel tout repose. */
+  .ligne-pose {
+    border-top: 1px solid var(--color-trait);
+  }
+
+  /* La même ligne, sur fond encre : le filet blanc à 14 %. */
+  .ligne-pose-claire {
+    border-top: 1px solid
+      color-mix(in srgb, var(--color-plateau) 14%, transparent);
+  }
+
+  /* Le disque réservé au logo : le vert d'eau n'en sort jamais.
+     Réserve de 12 % du diamètre, comme sur ses boîtes. */
+  .disque-logo {
+    background: var(--color-reserve-logo);
+    border-radius: 9999px;
+    overflow: hidden;
+    flex: none;
+  }
+
+  /* Le lien d'action : un texte posé sur une ligne qui se dessine. */
+  .lien-pose {
+    position: relative;
+    padding-bottom: 3px;
+  }
+
+  .lien-pose::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duree-pose) var(--ease-pose);
+  }
+
+  .lien-pose:hover::after,
+  .lien-pose:focus-visible::after,
+  .lien-pose[data-actif="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Le socle : le plateau blanc qui dépasse d'une photo, par le
+     bas uniquement. Il s'élargit de 6 px au survol — le seul
+     mouvement autorisé sur un élément posé. */
+  .socle {
+    background: var(--color-plateau);
+    padding-bottom: 16px;
+    transition: padding-bottom var(--duree-pose) var(--ease-pose);
+  }
+
+  .groupe-pose:hover .socle {
+    padding-bottom: 22px;
   }
 
   .texte-equilibre {
@@ -105,103 +239,16 @@
   .texte-joli {
     text-wrap: pretty;
   }
-}
 
-/* ── Couche ambiante ────────────────────────────────────────
-   Le troisième calque de motion : rien d'ostentatoire, juste
-   de la vie en arrière-plan pour éviter l'effet « page morte ».
-   ────────────────────────────────────────────────────────── */
-
-@keyframes derive {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, -3%, 0) scale(1.06);
+  .ponctuation-pendante {
+    hanging-punctuation: first;
   }
 }
 
-@keyframes respire {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
+/* ============================================================
+   Accessibilité — non négociable
+   ============================================================ */
 
-@keyframes lueur-glisse {
-  from {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-  to {
-    transform: translateX(220%) skewX(-18deg);
-  }
-}
-
-.anim-derive {
-  animation: derive 26s var(--ease-signature) infinite;
-}
-
-.anim-respire {
-  animation: respire 9s ease-in-out infinite;
-}
-
-/* Bouton premium : une lueur traverse au survol */
-.lueur-survol {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.lueur-survol::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(255 255 255 / 0.35),
-    transparent
-  );
-  transform: translateX(-120%) skewX(-18deg);
-  pointer-events: none;
-}
-
-.lueur-survol:hover::after {
-  animation: lueur-glisse 800ms var(--ease-signature);
-}
-
-/* Soulignement qui se dessine — lien de navigation */
-.lien-souligne {
-  position: relative;
-}
-
-.lien-souligne::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  height: 1px;
-  width: 100%;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--duree-standard) var(--ease-signature);
-}
-
-.lien-souligne:hover::after,
-.lien-souligne[data-actif="true"]::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* ── Accessibilité ──────────────────────────────────────────
-   Non négociable : on coupe tout pour qui le demande.
-   ────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -213,5 +260,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

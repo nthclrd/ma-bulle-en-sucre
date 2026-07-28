@@ -4,11 +4,16 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import type { Photo } from "@/lib/galerie";
 import { Galerie } from "./Galerie";
+import { BulleAuTrait } from "./CadreAttente";
+import { Pastille } from "./Pastille";
 
 /* ============================================================
    La galerie complète, avec ses filtres.
    Les onglets se construisent à partir des dossiers présents
    dans public/photos/ : créer un dossier crée l'onglet.
+
+   Les onglets sont des plaques, pas des pilules — et l'onglet
+   actif est signalé par sa pastille, comme un bouton.
    ============================================================ */
 
 const NOMS: Record<string, string> = {
@@ -48,7 +53,7 @@ export function GalerieFiltree({
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
+      <div className="ligne-pose flex flex-wrap gap-1 pt-4">
         {onglets.map((onglet) => {
           const choisi = active === onglet;
 
@@ -57,21 +62,23 @@ export function GalerieFiltree({
               key={onglet}
               type="button"
               onClick={() => setActive(onglet)}
-              className={`relative rounded-full px-5 py-2.5 font-sans text-[13px] transition-colors duration-200 ${
-                choisi ? "text-creme-50" : "text-sauge-700 hover:text-sauge-900"
+              aria-pressed={choisi}
+              className={`group/plaque relative inline-flex items-center gap-2.5 rounded-plaque px-4 py-2.5 text-petit font-semibold transition-colors duration-[var(--duree-vif)] ${
+                choisi ? "text-plateau" : "text-encre-doux hover:text-encre"
               }`}
             >
-              {/* La pastille glisse d'un onglet à l'autre au lieu
-                  de disparaître et réapparaître. */}
               {choisi ? (
                 <motion.span
                   layoutId="onglet-actif"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-sauge-700"
+                  transition={{ duration: 0.32, ease: [0.16, 0.84, 0.24, 1] }}
+                  className="absolute inset-0 rounded-plaque bg-encre"
                 />
-              ) : (
-                <span className="absolute inset-0 rounded-full border border-sauge-200" />
-              )}
+              ) : null}
+              <Pastille
+                className={`relative ${
+                  choisi ? "bg-framboise-500" : "bg-trait-fort"
+                }`}
+              />
               <span className="relative">
                 {onglet === "tout" ? "Tout voir" : joliNom(onglet)}
               </span>
@@ -80,13 +87,16 @@ export function GalerieFiltree({
         })}
       </div>
 
-      <div className="mt-10">
+      <div className="mt-12">
         {visibles.length > 0 ? (
           <Galerie key={active} photos={visibles} />
         ) : (
-          <p className="rounded-3xl border border-dashed border-sauge-300 p-12 text-center text-[15px] text-sauge-600">
-            Rien dans cette catégorie pour le moment.
-          </p>
+          <div className="socle flex flex-col items-center gap-4 py-20 text-center">
+            <BulleAuTrait className="h-12 w-12 text-trait-fort" />
+            <p className="text-corps text-encre-doux">
+              Rien dans cette catégorie pour le moment.
+            </p>
+          </div>
         )}
       </div>
     </>

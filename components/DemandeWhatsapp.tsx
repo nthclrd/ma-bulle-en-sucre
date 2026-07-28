@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { motion } from "motion/react";
+import { useId, useMemo, useState } from "react";
 import { lienWhatsapp, site } from "@/content/site";
+import { Pastille } from "./Pastille";
 
 /* ============================================================
    LA DEMANDE
@@ -13,6 +13,10 @@ import { lienWhatsapp, site } from "@/content/site";
 
    Aucun serveur, donc aucune donnée personnelle qui traîne
    quelque part — et aucun formulaire qui tombe en panne.
+
+   Les champs ne sont pas des boîtes : ce sont des lignes. On
+   pose une réponse sur une ligne, comme on pose un gâteau sur
+   son plateau.
    ============================================================ */
 
 export type Champ = {
@@ -104,8 +108,8 @@ export function DemandeWhatsapp({
   sujet,
   champs = CHAMPS_GATEAU,
   contexte,
-  titre = "Parlons de votre projet",
-  chapo = "Quelques informations, et votre demande part directement sur mon WhatsApp — déjà rédigée.",
+  titre = "Racontez-moi",
+  chapo = "Quelques lignes, et votre demande part sur mon WhatsApp déjà rédigée. Vous relisez avant d'envoyer.",
 }: Props) {
   const [valeurs, setValeurs] = useState<Record<string, string>>({});
   const [tenteSansRemplir, setTenteSansRemplir] = useState(false);
@@ -132,8 +136,7 @@ export function DemandeWhatsapp({
 
     for (const champ of champs) {
       const valeur = valeurs[champ.id]?.trim();
-      if (!valeur) continue;
-      if (champ.type === "zone") continue;
+      if (!valeur || champ.type === "zone") continue;
       lignes.push(`• ${champ.id} : ${valeur}`);
     }
 
@@ -148,10 +151,6 @@ export function DemandeWhatsapp({
     return lignes.join("\n");
   }, [champs, contexte, sujet, valeurs]);
 
-  function modifier(id: string, valeur: string) {
-    setValeurs((v) => ({ ...v, [id]: valeur }));
-  }
-
   function surClic(e: React.MouseEvent) {
     if (complet) return;
     e.preventDefault();
@@ -159,48 +158,49 @@ export function DemandeWhatsapp({
   }
 
   return (
-    <div className="rounded-3xl border border-sauge-200/70 bg-gradient-to-b from-white to-creme-100 p-6 shadow-[0_1px_40px_-20px_rgba(38,64,58,0.35)] sm:p-10">
-      <h2 className="font-display text-3xl text-sauge-900 sm:text-4xl">{titre}</h2>
-      <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-sauge-700 texte-joli">
+    <div className="bg-plateau px-6 py-10 sm:px-12 sm:py-14">
+      <h2 className="text-t1">{titre}</h2>
+      <p className="mt-4 max-w-[52ch] text-corps-l text-encre-doux texte-joli">
         {chapo}
       </p>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {champs.map((champ) => (
           <ChampFormulaire
             key={champ.id}
             champ={champ}
             valeur={valeurs[champ.id] ?? ""}
             manquant={tenteSansRemplir && manquants.includes(champ.id)}
-            onChange={(v) => modifier(champ.id, v)}
+            onChange={(v) => setValeurs((etat) => ({ ...etat, [champ.id]: v }))}
           />
         ))}
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <motion.a
+      <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <a
           href={complet ? lienWhatsapp(message) : undefined}
           target="_blank"
           rel="noopener noreferrer"
           onClick={surClic}
           aria-disabled={!complet}
-          whileHover={complet ? { scale: 1.02 } : undefined}
-          whileTap={complet ? { scale: 0.98 } : undefined}
-          transition={{ type: "spring", stiffness: 420, damping: 26 }}
-          className={`lueur-survol inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 font-sans text-[15px] font-medium tracking-wide transition-colors duration-200 ${
+          className={`group/plaque inline-flex items-center gap-2.5 rounded-plaque px-6 py-3.5 text-petit font-semibold transition-colors duration-[var(--duree-vif)] ease-pose ${
             complet
-              ? "bg-sauge-700 text-creme-50 hover:bg-sauge-800"
-              : "cursor-not-allowed bg-sauge-200 text-sauge-600"
+              ? "bg-encre text-plateau hover:bg-framboise-800"
+              : "cursor-not-allowed bg-trait text-encre-doux"
           }`}
         >
-          <IconeWhatsapp />
+          <Pastille
+            className={`transition-transform duration-[var(--duree-vif)] ease-pose group-hover/plaque:translate-x-1 ${
+              complet ? "bg-framboise-500" : "bg-encre-doux"
+            }`}
+          />
           Envoyer sur WhatsApp
-        </motion.a>
+        </a>
 
-        <p className="text-[13px] leading-relaxed text-sauge-600">
+        <p className="max-w-[40ch] text-petit text-encre-doux" aria-live="polite">
           {tenteSansRemplir && !complet
             ? "Il manque juste les champs marqués d'une étoile."
-            : "Votre messagerie s'ouvre avec le message déjà écrit. Vous relisez avant d'envoyer."}
+            : "Rien n'est enregistré ici : le message part directement sur mon téléphone."}
         </p>
       </div>
     </div>
@@ -220,11 +220,13 @@ function ChampFormulaire({
   manquant: boolean;
   onChange: (valeur: string) => void;
 }) {
+  const identifiant = useId();
+
   const style = [
-    "w-full rounded-xl border bg-white/70 px-4 py-3 font-sans text-[15px] text-encre",
-    "outline-none transition-[border-color,box-shadow,background-color] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]",
-    "placeholder:text-sauge-500/50 focus:border-sauge-400 focus:bg-white focus:shadow-[0_0_0_4px_var(--color-sauge-100)]",
-    manquant ? "border-poudre-400" : "border-sauge-200",
+    "w-full appearance-none border-0 border-b-2 bg-transparent px-0 py-2.5 font-texte text-corps-l text-encre",
+    "outline-none transition-colors duration-[var(--duree-vif)] ease-pose",
+    "placeholder:text-encre-doux/45 focus:border-framboise-700",
+    manquant ? "border-framboise-700" : "border-trait-fort",
   ].join(" ");
 
   function typeHtml(): string {
@@ -236,30 +238,35 @@ function ChampFormulaire({
   return (
     <div className={champ.large || champ.type === "zone" ? "sm:col-span-2" : ""}>
       <label
-        htmlFor={champ.id}
-        className="mb-2 block font-sans text-[11px] uppercase tracking-[0.16em] text-sauge-600"
+        htmlFor={identifiant}
+        className="mb-1 block text-etiquette uppercase text-encre-doux"
       >
         {champ.label}
-        {champ.requis ? <span className="text-or-400"> *</span> : null}
+        {champ.requis ? (
+          <span className="text-framboise-700" aria-hidden="true">
+            {" "}
+            *
+          </span>
+        ) : null}
       </label>
 
       {champ.type === "zone" ? (
         <textarea
-          id={champ.id}
-          rows={4}
+          id={identifiant}
+          rows={3}
           placeholder={champ.placeholder}
           value={valeur}
+          required={champ.requis}
           onChange={(e) => onChange(e.target.value)}
           className={`${style} resize-y`}
         />
-      ) : null}
-
-      {champ.type === "choix" ? (
+      ) : champ.type === "choix" ? (
         <select
-          id={champ.id}
+          id={identifiant}
           value={valeur}
+          required={champ.requis}
           onChange={(e) => onChange(e.target.value)}
-          className={`${style} ${valeur ? "" : "text-sauge-500/60"}`}
+          className={`${style} ${valeur ? "" : "text-encre-doux/60"}`}
         >
           <option value="">Choisissez…</option>
           {champ.options?.map((option) => (
@@ -268,28 +275,22 @@ function ChampFormulaire({
             </option>
           ))}
         </select>
-      ) : null}
-
-      {champ.type !== "zone" && champ.type !== "choix" ? (
+      ) : (
         <input
-          id={champ.id}
+          id={identifiant}
           type={typeHtml()}
           inputMode={champ.type === "nombre" ? "numeric" : undefined}
           min={champ.type === "nombre" ? 1 : undefined}
           placeholder={champ.placeholder}
           value={valeur}
+          required={champ.requis}
+          data-chiffres={
+            champ.type === "nombre" || champ.type === "date" ? "" : undefined
+          }
           onChange={(e) => onChange(e.target.value)}
           className={style}
         />
-      ) : null}
+      )}
     </div>
-  );
-}
-
-function IconeWhatsapp() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
-      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.02a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.7.97.99-3.62-.23-.37a9.8 9.8 0 0 1-1.5-5.24c0-5.4 4.4-9.8 9.82-9.8a9.75 9.75 0 0 1 6.94 2.88 9.75 9.75 0 0 1 2.87 6.94c0 5.4-4.4 9.81-9.82 9.81M20.52 3.45A11.7 11.7 0 0 0 12.05 0C5.55 0 .26 5.29.26 11.79c0 2.08.54 4.11 1.58 5.9L.16 24l6.45-1.69a11.75 11.75 0 0 0 5.44 1.38h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.45-8.34" />
-    </svg>
   );
 }
