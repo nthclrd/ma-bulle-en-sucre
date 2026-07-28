@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cupcakes-enfants-septembre",
+    "titre": "Atelier cupcakes — enfants",
+    "date": "2026-09-20",
+    "heure": "14h00 — 16h30",
+    "duree": "2h30",
+    "public": "Enfants de 6 à 12 ans",
+    "places": 8,
+    "restantes": 8,
+    "prix": "35 €",
+    "lieu": "Atelier de Hermalle-sous-Argenteau",
+    "description": "On monte, on garnit, on décore. Chaque enfant repart avec sa boîte de six cupcakes et son tablier couvert de glaçage — c'est la preuve que l'atelier s'est bien passé.",
+    "photo": "ateliers/cupcakes-enfants.jpg"
+  },
+  {
+    "id": "pate-a-sucre-octobre",
+    "titre": "Initiation à la pâte à sucre",
+    "date": "2026-10-11",
+    "heure": "10h00 — 16h00",
+    "duree": "Journée",
+    "public": "Adultes, débutants bienvenus",
+    "places": 6,
+    "restantes": 4,
+    "prix": "95 €",
+    "lieu": "Atelier de Hermalle-sous-Argenteau",
+    "description": "Une journée complète pour apprendre à couvrir un gâteau proprement, modeler des sujets et réussir les finitions qui font toute la différence. Repas de midi et matériel compris.",
+    "photo": "ateliers/pate-a-sucre.jpg"
+  },
+  {
+    "id": "biscuits-noel-decembre",
+    "titre": "Biscuits décorés de Noël",
+    "date": "2026-12-06",
+    "heure": "14h00 — 17h00",
+    "duree": "3h",
+    "public": "Dès 8 ans, parent-enfant accepté",
+    "places": 10,
+    "restantes": 10,
+    "prix": "45 €",
+    "lieu": "Atelier de Hermalle-sous-Argenteau",
+    "description": "Glaçage royal, poches à douille et patience : on repart avec une boîte de biscuits décorés prêts à offrir, et la technique pour recommencer à la maison.",
+    "photo": "ateliers/biscuits-noel.jpg"
+  }
+]

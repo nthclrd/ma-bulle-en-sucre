@@ -13,6 +13,14 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    rules: {
+      /* Le site est rédigé en français : l'apostrophe est partout.
+         Les échapper une par une rendrait les textes illisibles
+         dans le code, pour un gain nul — React les rend très bien. */
+      "react/no-unescaped-entities": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

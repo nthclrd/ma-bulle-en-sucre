@@ -1,0 +1,108 @@
+[
+  {
+    "id": "halloween",
+    "nom": "Halloween",
+    "titre": "Frissons sucrés",
+    "sousTitre": "Édition Halloween",
+    "description": "Cupcakes fantômes, biscuits citrouille et gâteaux qui font joliment peur. À commander pour les fêtes d'école, les goûters déguisés et les soirées de fin octobre.",
+    "du": "2026-10-01",
+    "au": "2026-11-02",
+    "limiteCommande": "2026-10-24",
+    "accent": "#D9722F",
+    "accentClair": "#FBEEE3",
+    "photo": "saisons/halloween.jpg",
+    "produits": [
+      { "nom": "Boîte de 12 biscuits décorés", "detail": "Citrouilles, fantômes, chauves-souris", "prix": "24 €" },
+      { "nom": "Cupcakes toile d'araignée", "detail": "Par 6 ou par 12", "prix": "dès 18 €" },
+      { "nom": "Gâteau Halloween personnalisé", "detail": "6 à 30 parts, sur devis", "prix": "sur devis" }
+    ]
+  },
+  {
+    "id": "saint-nicolas",
+    "nom": "Saint-Nicolas",
+    "titre": "La tournée du Grand Saint",
+    "sousTitre": "Édition Saint-Nicolas",
+    "description": "Biscuits au prénom de chaque enfant, mitres en pâte à sucre et boîtes garnies à déposer au pied de la cheminée. Une tradition à laquelle on tient beaucoup.",
+    "du": "2026-11-10",
+    "au": "2026-12-07",
+    "limiteCommande": "2026-11-30",
+    "accent": "#B03A48",
+    "accentClair": "#F9E9EA",
+    "photo": "saisons/saint-nicolas.jpg",
+    "produits": [
+      { "nom": "Biscuits personnalisés au prénom", "detail": "Décorés à la main, un par enfant", "prix": "dès 3,50 € pièce" },
+      { "nom": "Boîte garnie Saint-Nicolas", "detail": "Assortiment biscuits et mendiants", "prix": "28 €" },
+      { "nom": "Gâteau Saint-Nicolas", "detail": "Décor pâte à sucre, 8 à 20 parts", "prix": "sur devis" }
+    ]
+  },
+  {
+    "id": "noel",
+    "nom": "Noël",
+    "titre": "La table des fêtes",
+    "sousTitre": "Édition Noël",
+    "description": "Bûches revisitées, sablés à offrir et pièces montées pour les grandes tablées. Les commandes de fin d'année partent vite, mieux vaut s'y prendre tôt.",
+    "du": "2026-12-01",
+    "au": "2026-12-27",
+    "limiteCommande": "2026-12-15",
+    "accent": "#2F6B54",
+    "accentClair": "#E7F2ED",
+    "photo": "saisons/noel.jpg",
+    "produits": [
+      { "nom": "Bûche pâtissière", "detail": "6 ou 10 parts, parfums au choix", "prix": "dès 32 €" },
+      { "nom": "Coffret de sablés de Noël", "detail": "Assortiment de 20 pièces", "prix": "26 €" },
+      { "nom": "Sweet table de fêtes", "detail": "Pour les réveillons et repas d'entreprise", "prix": "sur devis" }
+    ]
+  },
+  {
+    "id": "paques",
+    "nom": "Pâques",
+    "titre": "La chasse est ouverte",
+    "sousTitre": "Édition Pâques",
+    "description": "Œufs garnis, lapins en biscuit et gâteaux printaniers. De quoi transformer le dimanche de Pâques en vraie fête.",
+    "du": "2027-03-15",
+    "au": "2027-04-05",
+    "limiteCommande": "2027-03-28",
+    "accent": "#C78BA6",
+    "accentClair": "#FAEDF3",
+    "photo": "saisons/paques.jpg",
+    "produits": [
+      { "nom": "Œuf garni maison", "detail": "Rempli de biscuits et friandises", "prix": "22 €" },
+      { "nom": "Biscuits lapins et poussins", "detail": "Boîte de 10", "prix": "20 €" },
+      { "nom": "Gâteau de Pâques", "detail": "Décor printanier, 8 à 20 parts", "prix": "sur devis" }
+    ]
+  },
+  {
+    "id": "fete-des-meres",
+    "nom": "Fête des mères",
+    "titre": "Collection Douceur pour Maman",
+    "sousTitre": "Édition Fête des mères",
+    "description": "Un bouquet qui se mange et une boîte à ouvrir doucement. Deux formules seulement, en quantités limitées : tout est monté et décoré à la main dans la semaine qui précède.",
+    "du": "2027-05-01",
+    "au": "2027-05-16",
+    "limiteCommande": "2027-05-08",
+    "accent": "#B04A63",
+    "accentClair": "#FAEEF2",
+    "photo": "saisons/fete-des-meres.jpg",
+    "produits": [
+      { "nom": "Le bouquet de cupcakes", "detail": "7 mini cupcakes délicatement décorés", "prix": "18 €" },
+      { "nom": "La boîte gourmande", "detail": "Brownie, macarons, biscuits et douceurs maison", "prix": "12 €" }
+    ]
+  },
+  {
+    "id": "fete-des-peres",
+    "nom": "Fête des pères",
+    "titre": "Pour lui, sans chichi",
+    "sousTitre": "Édition Fête des pères",
+    "description": "Des cookies épais, un brownie dense et une boîte qui ne fait pas semblant. Le genre de cadeau qui disparaît avant la fin du repas.",
+    "du": "2027-06-01",
+    "au": "2027-06-14",
+    "limiteCommande": "2027-06-08",
+    "accent": "#4F7A6B",
+    "accentClair": "#E9F2EE",
+    "photo": "saisons/fete-des-peres.jpg",
+    "produits": [
+      { "nom": "La boîte Fête des pères", "detail": "Cookies maison, brownie et biscuits décorés", "prix": "16 €" },
+      { "nom": "Cookies XXL", "detail": "Par 4, pépites de chocolat ou trois chocolats", "prix": "12 €" }
+    ]
+  }
+]

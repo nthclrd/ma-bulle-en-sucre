@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ma Bulle en Sucre — site vitrine
 
-## Getting Started
+Site de la pâtisserie **Ma Bulle en Sucre**, Hermalle-sous-Argenteau (Oupeye).
+Toutes les demandes des visiteurs arrivent sur **WhatsApp**, déjà rédigées.
 
-First, run the development server:
+Next.js · Tailwind · Motion. Entièrement statique : rien à administrer, rien qui tombe en panne.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Les trois fichiers à connaître
+
+Tout le contenu modifiable tient dans trois endroits. Aucun autre fichier n'a besoin d'être touché.
+
+| Pour changer… | Ouvrez |
+| --- | --- |
+| Téléphone, adresse, horaires, délais | `content/site.ts` |
+| Les dates d'ateliers | `content/ateliers.json` |
+| Halloween, Saint-Nicolas, Fête des mères… | `content/saisons.json` |
+| Les photos | `public/photos/` — voir le mode d'emploi dans le dossier |
+
+### Ajouter un atelier
+
+Copiez un bloc dans `content/ateliers.json` et changez les valeurs :
+
+```json
+{
+  "id": "cupcakes-mars",
+  "titre": "Atelier cupcakes — enfants",
+  "date": "2027-03-14",
+  "heure": "14h00 — 16h30",
+  "duree": "2h30",
+  "public": "Enfants de 6 à 12 ans",
+  "places": 8,
+  "restantes": 8,
+  "prix": "35 €",
+  "lieu": "Atelier de Hermalle-sous-Argenteau",
+  "description": "Ce qu'on y fait, en deux phrases.",
+  "photo": "ateliers/cupcakes.jpg"
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Un atelier dont la date est passée **disparaît tout seul** du site.
+`restantes: 0` affiche « Complet » et bascule le bouton en liste d'attente.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Programmer une opération saisonnière
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Dans `content/saisons.json`, ce sont les dates qui commandent :
 
-## Learn More
+- `du` / `au` : la fenêtre pendant laquelle l'opération s'affiche
+- `limiteCommande` : la date annoncée aux clients
+- `accent` : la couleur qui teinte la bannière et les boutons
 
-To learn more about Next.js, take a look at the following resources:
+Halloween apparaît le 1er octobre et s'efface le 3 novembre, sans intervention.
+Entre deux opérations, le site annonce la suivante avec un décompte.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Chaque produit listé a son bouton « Commander » qui ouvre WhatsApp avec le nom
+du produit déjà écrit.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Changer le numéro WhatsApp
 
-## Deploy on Vercel
+Une seule ligne, dans `content/site.ts` :
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```ts
+whatsapp: "32497541175",        // format international, sans + ni espace
+telephoneAffiche: "+32 497 54 11 75",
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Développement
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # vérifie que tout compile
+npm run lint
+```
+
+## Mise en ligne
+
+```bash
+npx vercel        # aperçu
+npx vercel --prod # production
+```
+
+Après avoir branché le nom de domaine définitif, reportez-le dans `content/site.ts`
+(champ `url`) : il alimente le plan du site et les aperçus de partage.
