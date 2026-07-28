@@ -44,9 +44,12 @@ export function Marque({
         />
       </span>
 
+      {/* Le nom grandit avec le disque : à 56 px de logo, un
+          nom en text-t3 se met à ressembler à une légende
+          collée à côté d'une image. */}
       {avecNom ? (
         <span
-          className={`en-titre text-t3 ${
+          className={`en-titre ${taille >= 56 ? "text-t2" : "text-t3"} ${
             ton === "plateau" ? "text-plateau" : "text-encre"
           }`}
         >

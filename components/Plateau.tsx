@@ -18,6 +18,11 @@ import { CadreAttente } from "./CadreAttente";
 const PROPORTIONS = {
   portrait: "aspect-[4/5]",
   carre: "aspect-square",
+  /* Le format posé : plus large que haut, il montre la pièce et
+     son plateau plutôt que de la découper. C'est celui des trois
+     univers sur l'accueil — le carré les faisait ressembler à
+     des vignettes de catalogue. */
+  paysage: "aspect-[5/4]",
 } as const;
 
 export function Plateau({
@@ -31,22 +36,34 @@ export function Plateau({
   tailles = "(max-width: 640px) 100vw, 45vw",
   priorite = false,
   legende = true,
+  /* Remplace la légende du fichier — pour nommer une pièce
+     autrement que par son nom de fichier. */
+  texte,
   className = "",
 }: {
   photo?: Photo;
-  format?: "portrait" | "carre";
+  format?: keyof typeof PROPORTIONS;
   hauteur?: string;
   tailles?: string;
   priorite?: boolean;
   legende?: boolean;
+  texte?: React.ReactNode;
   className?: string;
 }) {
   const proportion =
     hauteur ?? PROPORTIONS[format ?? photo?.format ?? "portrait"];
 
+  const aUneLegende = legende && !!photo && !!(texte ?? photo.legende);
+
+  /* Deux débords, une seule règle : le socle doit se lire comme
+     un carton à gâteau. Avec une légende posée dessus, 20 px
+     suffisent ; nu, il lui en faut 32 pour ne pas passer pour
+     une marge oubliée. */
+  const socle = aUneLegende ? "socle" : "socle socle-nu";
+
   return (
     <figure className={`groupe-pose ${className}`}>
-      <div className="socle">
+      <div className={socle}>
         <div className={`relative overflow-hidden ${proportion}`}>
           {photo ? (
             <Image
@@ -63,10 +80,11 @@ export function Plateau({
         </div>
 
         {/* Sans photo, c'est le cadre d'attente qui parle : on ne
-            répète pas « photo à venir » deux fois. */}
-        {legende && photo?.legende ? (
-          <figcaption className="pt-3 text-petit text-encre-doux">
-            {photo.legende}
+            répète pas « photo à venir » deux fois. La légende se
+            pose sur le socle, jamais sur l'image. */}
+        {aUneLegende ? (
+          <figcaption className="px-1 pt-3.5 text-petit text-encre-doux">
+            {texte ?? photo?.legende}
           </figcaption>
         ) : null}
       </div>

@@ -79,21 +79,22 @@ export function PagePrestation({
           ))}
         </div>
 
-        {prestation.reperes ? (
+        {prestation.reperes || prestation.motPrix ? (
           <Pose>
             <div className="mt-20 bg-plateau px-6 py-10 sm:px-12 sm:py-14">
               <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
                 <div>
-                  <h2 className="text-t2">Pour se donner une idée</h2>
+                  <h2 className="text-t2">Les tarifs</h2>
                   <p className="mt-4 max-w-[42ch] text-corps text-encre-doux texte-joli">
-                    Des ordres de grandeur, pas des tarifs fermes : le prix
-                    dépend surtout du décor et du temps de travail. Le devis, lui,
-                    est gratuit et sans engagement.
+                    {typoFr(
+                      prestation.motPrix ??
+                        "Chaque pièce est chiffrée après notre échange. Le devis est gratuit et sans engagement.",
+                    )}
                   </p>
                 </div>
 
                 <dl>
-                  {prestation.reperes.map((repere) => (
+                  {prestation.reperes?.map((repere) => (
                     <div
                       key={repere.libelle}
                       className="ligne-pose flex items-baseline justify-between gap-6 py-4"

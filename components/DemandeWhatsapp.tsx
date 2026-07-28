@@ -30,23 +30,36 @@ export type Champ = {
   large?: boolean;
 };
 
+/* L'ordre est celui de sa story « Commander » : nombre de parts,
+   thème ou occasion, date, saveurs, allergies. C'est la liste
+   qu'elle réclame en message — autant la poser telle quelle. */
 export const CHAMPS_GATEAU: Champ[] = [
   { id: "Prénom", label: "Votre prénom", requis: true, placeholder: "Marie" },
+  { id: "Nombre de parts", label: "Nombre de parts", type: "nombre", placeholder: "20", requis: true },
   {
     id: "Occasion",
-    label: "L'occasion",
+    label: "Le thème ou l'occasion",
     type: "choix",
-    options: ["Anniversaire", "Baptême", "Communion", "Fête de famille", "Événement d'entreprise", "Autre"],
+    options: ["Anniversaire", "Baptême", "Communion", "Babyshower ou gender reveal", "Fête de famille", "Événement d'entreprise", "Autre"],
     requis: true,
   },
-  { id: "Date souhaitée", label: "Date de l'événement", type: "date", requis: true },
-  { id: "Nombre de parts", label: "Nombre de parts", type: "nombre", placeholder: "20" },
+  { id: "Date souhaitée", label: "Date souhaitée", type: "date", requis: true },
+  {
+    id: "Saveurs",
+    label: "Saveurs, si vous les connaissez",
+    placeholder: "Vanille, chocolat, spéculoos…",
+  },
+  {
+    id: "Allergies",
+    label: "Allergies éventuelles",
+    placeholder: "Fruits à coque, lactose…",
+  },
   {
     id: "Mon idée",
     label: "Votre idée",
     type: "zone",
     large: true,
-    placeholder: "Le thème, les couleurs, un parfum préféré… même flou, ça aide.",
+    placeholder: "Le thème, les couleurs, un personnage… même flou, ça aide.",
   },
 ];
 
@@ -59,7 +72,12 @@ export const CHAMPS_MARIAGE: Champ[] = [
     id: "Ce que nous cherchons",
     label: "Ce que vous cherchez",
     type: "choix",
-    options: ["Wedding cake seul", "Sweet table seule", "Wedding cake + sweet table", "Je ne sais pas encore"],
+    options: [
+      "Une pièce montée",
+      "Un buffet de desserts",
+      "La pièce montée et le buffet",
+      "Je ne sais pas encore",
+    ],
   },
   {
     id: "Notre univers",
@@ -70,15 +88,24 @@ export const CHAMPS_MARIAGE: Champ[] = [
   },
 ];
 
+/* Les ateliers sont pour les enfants, et rien que pour eux :
+   le formulaire demande donc combien ils sont, pas combien vous
+   êtes. */
 export const CHAMPS_ATELIER: Champ[] = [
   { id: "Prénom", label: "Votre prénom", requis: true, placeholder: "Marie" },
-  { id: "Nombre de participants", label: "Nombre de participants", type: "nombre", placeholder: "2" },
+  { id: "Nombre d'enfants", label: "Nombre d'enfants", type: "nombre", placeholder: "2", requis: true },
+  { id: "Âge des enfants", label: "Leur âge", placeholder: "7 et 9 ans" },
+  {
+    id: "Allergies",
+    label: "Allergies éventuelles",
+    placeholder: "Fruits à coque, lactose…",
+  },
   {
     id: "Message",
     label: "Un mot pour moi",
     type: "zone",
     large: true,
-    placeholder: "Âge des enfants, allergies, questions…",
+    placeholder: "Une date qui vous arrangerait, une question…",
   },
 ];
 

@@ -15,7 +15,8 @@ import { typoFr } from "@/lib/typo";
 export const metadata: Metadata = {
   title: "La boutique du moment",
   description:
-    "Halloween, Saint-Nicolas, Noël, Pâques, Fête des mères : les créations de saison de Ma Bulle en Sucre, à commander pendant leur courte fenêtre.",
+    "Halloween, Saint-Nicolas, Noël, Pâques, Fête des mères : les créations de saison de Ma Bulle en Sucre, à commander pendant leur courte fenêtre — après, il faut attendre l'année suivante.",
+  alternates: { canonical: "/boutique" },
 };
 
 export default function PageBoutique() {

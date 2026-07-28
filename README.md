@@ -7,40 +7,49 @@ Next.js · Tailwind · Motion. Entièrement statique : rien à administrer, rien
 
 ---
 
-## Les trois fichiers à connaître
+## La règle avant tout le reste
 
-Tout le contenu modifiable tient dans trois endroits. Aucun autre fichier n'a besoin d'être touché.
+**Rien ne s'invente.** Prix, horaires, techniques, dates : chaque affirmation du
+site doit se retrouver dans une publication de Katty, sur sa fiche Google ou
+dans un avis client. Les sources sont listées dans `RECHERCHE-RESEAUX.md` et en
+tête de `content/maison.ts`.
+
+Deux pièges déjà tombés dans le panneau une fois :
+
+- **Elle ne travaille pas la pâte à sucre.** Tous ses gâteaux sont recouverts de
+  crème. Ne réintroduisez jamais la pâte à sucre nulle part.
+- **Elle ne publie aucun prix de gâteau.** Ils se chiffrent après échange. Les
+  seuls tarifs affichables sont dans le tableau de `RECHERCHE-RESEAUX.md`.
+
+---
+
+## Les fichiers à connaître
+
+Tout le contenu modifiable tient dans `content/`. Aucun autre fichier n'a besoin
+d'être touché.
 
 | Pour changer… | Ouvrez |
 | --- | --- |
 | Téléphone, adresse, horaires, délais | `content/site.ts` |
-| Les dates d'ateliers | `content/ateliers.json` |
+| Son histoire, sa façon de faire, le guide de transport, les allergènes | `content/maison.ts` |
+| Les questions fréquentes (affichées **et** balisées pour Google) | `content/questions.ts` |
+| Les prestations et leurs tarifs | `content/prestations.ts` |
+| Les dates d'ateliers | `content/ateliers.json` — lisez `content/LISEZ-MOI-ateliers.md` |
 | Halloween, Saint-Nicolas, Fête des mères… | `content/saisons.json` |
-| Les photos | `public/photos/` — voir le mode d'emploi dans le dossier |
+| Les avis et la note Google | `content/avis.ts` |
+| Les photos | `public/photos/` — voir le mode d'emploi dans chaque dossier |
+| **La grande photo de Katty en haut de l'accueil** | `public/photos/portrait/` — voir son `LISEZ-MOI.md` |
 
 ### Ajouter un atelier
 
-Copiez un bloc dans `content/ateliers.json` et changez les valeurs :
-
-```json
-{
-  "id": "cupcakes-mars",
-  "titre": "Atelier cupcakes — enfants",
-  "date": "2027-03-14",
-  "heure": "14h00 — 16h30",
-  "duree": "2h30",
-  "public": "Enfants de 6 à 12 ans",
-  "places": 8,
-  "restantes": 8,
-  "prix": "35 €",
-  "lieu": "Atelier de Hermalle-sous-Argenteau",
-  "description": "Ce qu'on y fait, en deux phrases.",
-  "photo": "ateliers/cupcakes.jpg"
-}
-```
+`content/ateliers.json` est **volontairement vide** : les trois ateliers qu'il
+contenait n'ont jamais existé. Le modèle à copier, avec le seul atelier
+confirmé (Cupcakes & Meringues, 60 € par enfant), est dans
+`content/LISEZ-MOI-ateliers.md`.
 
 Un atelier dont la date est passée **disparaît tout seul** du site.
 `restantes: 0` affiche « Complet » et bascule le bouton en liste d'attente.
+Sans aucune date, la page affiche une invitation à se faire prévenir.
 
 ### Programmer une opération saisonnière
 
@@ -85,3 +94,22 @@ npx vercel --prod # production
 
 Après avoir branché le nom de domaine définitif, reportez-le dans `content/site.ts`
 (champ `url`) : il alimente le plan du site et les aperçus de partage.
+
+Pensez aussi à mettre à jour `REVISION` dans `app/sitemap.ts` quand le contenu
+change vraiment — la date n'est pas celle du build, exprès.
+
+## Référencement
+
+Le site déclare trois blocs de données structurées, tous alimentés par
+`content/` : la fiche d'établissement (`Bakery`, avec adresse, horaires et note
+Google), le site lui-même, et les questions fréquentes (`FAQPage`).
+
+Deux règles :
+
+1. **Une donnée structurée doit être visible sur la page.** La note Google est
+   balisée parce qu'elle est affichée sur l'accueil ; les réponses de la FAQ
+   sont balisées parce qu'elles sont écrites en toutes lettres sur `/contact`.
+   Un balisage qui ne correspond pas au texte visible fait perdre les résultats
+   enrichis.
+2. **Pas de balise `keywords`.** Aucun moteur ne la lit, et sa présence signale
+   un site référencé à la va-vite. Ce qui compte, c'est le texte des pages.

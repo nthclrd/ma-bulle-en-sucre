@@ -96,6 +96,12 @@
      ──────────────────────────────────────────────────────── */
   --radius-plaque: 6px;
 
+  /* La hauteur de l'en-tête collant. Tout ce qui colle ensuite
+     se cale dessous — voir components/Nav.tsx et .film-scene.
+     88 px : le disque du logo est passé à 56, et il lui faut
+     16 px d'air au-dessus comme en dessous. */
+  --hauteur-nav: 88px;
+
   /* ── Motion ──────────────────────────────────────────────
      Une seule courbe : le geste de la main qui dépose le
      carton sur la table. Départ vif, freinage long, arrêt net.
@@ -221,15 +227,27 @@
 
   /* Le socle : le plateau blanc qui dépasse d'une photo, par le
      bas uniquement. Il s'élargit de 6 px au survol — le seul
-     mouvement autorisé sur un élément posé. */
+     mouvement autorisé sur un élément posé.
+
+     16 px était le débord d'un cake board vu de trop loin : sous
+     une photo carrée sans légende, ça ne se lisait plus comme un
+     socle, mais comme une marge oubliée. Le débord est maintenant
+     un cran du rythme de 8, et il se règle par pièce. */
   .socle {
+    --debord: 20px;
     background: var(--color-plateau);
-    padding-bottom: 16px;
+    padding-bottom: var(--debord);
     transition: padding-bottom var(--duree-pose) var(--ease-pose);
   }
 
+  /* Sans légende, le débord est seul à porter la pièce : il lui
+     faut la respiration d'un vrai carton à gâteau. */
+  .socle-nu {
+    --debord: 32px;
+  }
+
   .groupe-pose:hover .socle {
-    padding-bottom: 22px;
+    padding-bottom: calc(var(--debord) + 6px);
   }
 
   .texte-equilibre {
@@ -242,6 +260,164 @@
 
   .ponctuation-pendante {
     hanging-punctuation: first;
+  }
+}
+
+/* ============================================================
+   LE FILM — la séquence pilotée par le défilement
+   Le reste de son habillage est écrit en utilitaires dans
+   components/Film.tsx. Ne vivent ici que les règles d'état :
+   celles qui font passer le bloc d'une mise en page à l'autre,
+   et qu'aucune classe utilitaire n'exprime proprement.
+
+   Deux modes, une seule structure HTML :
+
+   « statique » — l'état livré par le serveur. Sans JavaScript,
+   ou quand le visiteur a demandé moins d'animation : la piste
+   se rétracte, les cinq chapitres se lisent à la suite, et
+   c'est une image fixe. Rien ne manque, rien ne bouge.
+
+   « film » — la séquence est branchée sur le défilement.
+   ============================================================ */
+
+@layer components {
+  /* Assez de piste pour cinq chapitres sans que ça devienne une
+     épreuve : un peu plus de trois écrans après le premier. */
+  .film {
+    --film-hauteur: 440svh;
+  }
+
+  .film-scene {
+    display: grid;
+  }
+
+  /* La boîte du film, et donc le cadrage.
+
+     Sur téléphone, le plan vertical entier ne tient pas à côté
+     d'un texte : on cadre en 4/5 sur le gâteau. Ce qui sort du
+     cadre — le haut du mur, le bord du plateau — ne manque pas,
+     et la pièce, elle, remplit enfin l'écran. Le recadrage se
+     fait au dessin (voir components/Film.tsx) : les images
+     restent entières sur le serveur.
+
+     À partir du grand écran, la place est là : on montre le plan
+     tel qu'il a été filmé, et c'est sa hauteur qui commande. */
+  .film-boite {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+
+  @media (width >= 64rem) {
+    .film-boite {
+      width: auto;
+      height: min(60svh, 32rem);
+      aspect-ratio: 9 / 16;
+    }
+  }
+
+  /* L'image du dessous. Elle est là avant tout le monde et ne
+     part jamais : la toile se pose dessus quand elle est prête,
+     ce qui supprime le clignotement blanc du chargement. */
+  .film-toile {
+    opacity: 0;
+    transition: opacity var(--duree-pose) var(--ease-pose);
+  }
+
+  .film[data-pret="true"] .film-toile {
+    opacity: 1;
+  }
+
+  /* Le chapelet : cinq pastilles posées sur leur filet. La bulle
+     courante grossit et prend la couleur de la maison, celles
+     déjà passées restent claires. Rien ne se soulève. */
+  .film-pastille {
+    background: var(--color-trait-fort);
+    transition:
+      background-color var(--duree-pose) var(--ease-pose),
+      transform var(--duree-pose) var(--ease-pose);
+  }
+
+  [data-etat="passe"] .film-pastille {
+    background: var(--color-framboise-300);
+  }
+
+  [data-etat="actif"] .film-pastille {
+    background: var(--color-framboise-700);
+    transform: scale(1.75);
+  }
+
+  /* ── Mode statique ─────────────────────────────────────── */
+  .film[data-mode="statique"] .film-chapitres {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  /* Le chapelet ne repère rien quand tout est déjà lisible. */
+  .film[data-mode="statique"] .film-rail {
+    display: none;
+  }
+
+  /* ── Mode film ─────────────────────────────────────────── */
+  .film[data-mode="film"] .film-piste {
+    height: var(--film-hauteur);
+  }
+
+  .film[data-mode="film"] .film-scene {
+    position: sticky;
+    top: var(--hauteur-nav);
+    height: calc(100svh - var(--hauteur-nav));
+  }
+
+  /* Le plateau ne touche l'en-tête que sur les grands écrans, où
+     il reste de la hauteur à donner. Sur téléphone, chaque pixel
+     va au gâteau. */
+  @media (width >= 64rem) {
+    .film[data-mode="film"] .film-scene {
+      padding-block: 1.5rem;
+    }
+  }
+
+  /* Sous le défilement, le film prend la place que lui laissent
+     le texte et le chapelet — jamais plus. Sur un écran court,
+     c'est le cadrage qui se resserre encore ; rien ne déborde. */
+  .film[data-mode="film"] .film-boite {
+    max-height: 100%;
+  }
+
+  /* Le plafond évite qu'il devienne une colonne démesurée sur un
+     très grand écran. 40 rem et non 44 : l'en-tête est passé à
+     88 px, et le chapelet de pastilles doit garder sa ligne
+     sous l'image plutôt que de sortir de l'écran. */
+  @media (width >= 64rem) {
+    .film[data-mode="film"] .film-boite {
+      height: 100%;
+      max-height: 40rem;
+    }
+  }
+
+  .film[data-mode="film"] .film-chapitres {
+    position: relative;
+  }
+
+  /* Les chapitres se superposent au même endroit et se relaient.
+     L'entrée, c'est le geste de la maison : descendre de dix
+     pixels et s'arrêter net. La sortie est un simple fondu —
+     un chapitre qui remonte en partant reprendrait sa place. */
+  .film[data-mode="film"] .film-chapitre {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition:
+      opacity var(--duree-pose) var(--ease-pose),
+      transform var(--duree-ample) var(--ease-pose);
+  }
+
+  .film[data-mode="film"] .film-chapitre[data-actif="true"] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
 }
 

@@ -26,17 +26,18 @@ export function ListeAteliers() {
     <section className="mx-auto max-w-[73.75rem] px-5 py-24 sm:px-8 sm:py-32">
       <Titre
         titre="Les prochaines dates"
-        chapo="Six à dix places selon l'atelier. Une fois complet, je propose une nouvelle date dans les semaines qui suivent."
+        chapo="Les places sont comptées, et l'atelier se remplit vite. Une fois complet, je propose une nouvelle date dans les semaines qui suivent."
       />
 
       {prochains.length === 0 ? (
         <Pose>
           <div className="socle mt-12 flex flex-col items-center gap-5 px-6 py-16 text-center">
             <BulleAuTrait className="h-12 w-12 text-trait-fort" />
-            <h3 className="text-t2">Aucune date au programme</h3>
+            <h3 className="text-t2">La prochaine date n&rsquo;est pas fixée</h3>
             <p className="max-w-[46ch] text-corps text-encre-doux texte-joli">
-              Écrivez-moi pour être prévenue de la prochaine session, ou pour
-              organiser un atelier privé à la date qui vous arrange.
+              Écrivez-moi : je vous préviens dès que j&rsquo;ouvre une session,
+              et on peut aussi caler une date qui vous arrange si vous êtes
+              assez nombreux.
             </p>
             <Plaque
               href={lienWhatsapp(

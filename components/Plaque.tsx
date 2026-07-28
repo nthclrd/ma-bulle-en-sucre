@@ -26,8 +26,12 @@ const PASTILLE: Record<Variante, string> = {
   clair: "bg-framboise-700",
 };
 
+/* Le texte des boutons est à la taille du corps, pas en dessous.
+   Un bouton plus petit que le paragraphe qu'il conclut se lit
+   comme une note de bas de page — et depuis que le logo est passé
+   à 56 px, l'ancien 13 px paraissait maigre dans la barre. */
 const BASE =
-  "group/plaque inline-flex items-center gap-2.5 rounded-plaque px-6 py-3.5 font-texte text-petit font-semibold transition-colors duration-[var(--duree-vif)] ease-pose";
+  "group/plaque inline-flex items-center gap-2.5 rounded-plaque px-7 py-4 font-texte text-corps font-semibold transition-colors duration-[var(--duree-vif)] ease-pose";
 
 export function Plaque({
   children,
@@ -81,7 +85,7 @@ export function LienPose({
   interne?: boolean;
   className?: string;
 }) {
-  const classes = `lien-pose inline-block font-texte text-petit font-semibold text-framboise-700 transition-colors duration-[var(--duree-vif)] hover:text-framboise-800 ${className}`;
+  const classes = `lien-pose inline-block font-texte text-corps font-semibold text-framboise-700 transition-colors duration-[var(--duree-vif)] hover:text-framboise-800 ${className}`;
 
   if (interne) {
     return (

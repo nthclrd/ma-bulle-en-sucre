@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { DemandeWhatsapp } from "@/components/DemandeWhatsapp";
 import { LienPose, Plaque } from "@/components/Plaque";
 import { Pose } from "@/components/Pose";
+import { Questions } from "@/components/Questions";
 import { lienWhatsapp, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: `Contactez ${site.nom} à ${site.adresse.ville} : ${site.telephoneAffiche}, ${site.email}. Devis gratuit par WhatsApp.`,
+  title: "Contact, horaires et accès à l'atelier",
+  description: `L'atelier de ${site.nom} se trouve ${site.adresse.rue}, ${site.adresse.codePostal} ${site.adresse.ville}. Ouvert du mardi au vendredi de 9h à 17h et le samedi de 10h à 12h. Commandes et devis par WhatsApp au ${site.telephoneAffiche}.`,
+  alternates: { canonical: "/contact" },
 };
 
 export default function PageContact() {
@@ -91,23 +93,30 @@ export default function PageContact() {
                 {site.horaires.map((h) => (
                   <div
                     key={h.jour}
-                    className="flex justify-between gap-6 py-1.5"
+                    className={`flex justify-between gap-6 py-1.5 ${
+                      h.ouvre ? "" : "text-encre-doux/55"
+                    }`}
                   >
                     <dt>{h.jour}</dt>
-                    <dd className="text-right text-encre-doux">{h.heures}</dd>
+                    <dd className="text-right" data-chiffres>
+                      {h.heures}
+                    </dd>
                   </div>
                 ))}
               </dl>
               <p className="mt-4 text-petit text-encre-doux texte-joli">
-                L&rsquo;atelier n&rsquo;est pas une boutique : les retraits et
-                les rendez-vous se conviennent au cas par cas.
+                L&rsquo;atelier n&rsquo;est pas une boutique où l&rsquo;on
+                pousse la porte : on y vient chercher une commande, ou pour un
+                rendez-vous convenu à l&rsquo;avance.
               </p>
             </Bloc>
 
             <Bloc titre="Le délai">
               <p className="texte-joli">
-                Comptez {site.delaiCommande} pour une commande courante, et
-                plusieurs mois pour un mariage en pleine saison.
+                Je conseille de me contacter au plus tard{" "}
+                {site.delaiCommande} à l&rsquo;avance. Même si le délai est plus
+                court, tentez votre chance : je ferai toujours de mon mieux pour
+                vous aider.
               </p>
             </Bloc>
           </div>
@@ -121,6 +130,8 @@ export default function PageContact() {
           </Pose>
         </div>
       </section>
+
+      <Questions />
 
       {/* Le plan d'accès — la transgression de cette page : il
           sort du conteneur et rejoint les deux bords de l'écran. */}

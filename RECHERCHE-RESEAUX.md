@@ -3,6 +3,139 @@
 Relevé du 28 juillet 2026. Remplace le « Échec assumé » de `BRANDING.md` (Phase 0),
 qui constatait un mur de connexion sur Instagram et Facebook.
 
+**Second passage, même jour** — les stories à la une ont été ouvertes une à une.
+Elles contenaient l'essentiel : les seuls prix qu'elle publie, sa façon de
+travailler, son guide de transport et ses allergènes. La section
+« Ce que le second passage a corrigé » en bas de page fait le décompte des
+erreurs que le site racontait avant.
+
+---
+
+## Les seuls prix qu'elle publie
+
+Tout le reste se chiffre après échange — c'est son fonctionnement, pas une
+pudeur. Elle l'écrit : « Je reviens vers vous avec une proposition et un prix. »
+
+| Ce qu'elle annonce | Prix | Source |
+| --- | --- | --- |
+| Sachet anniversaire (cookie, sablé, popcake marshmallow, meringues) | **5 € / enfant** | Post « Les formules anniversaire », 12 janvier |
+| Box gourmande à composer | sur mesure | idem |
+| Personnalisation ou thématisation de la box | **+ 5 €** | idem |
+| Atelier Cupcakes & Meringues, enfants, 13h–16h30 | **60 € par enfant** | Story à la une « Ateliers » |
+| Carte cadeau | montant libre, **valable 1 an**, retrait à l'atelier | Story à la une « Cadeau » |
+| Bouquet de 7 mini cupcakes, Fête des mères | **18 €** | Son affiche, `public/photos/saisons/fete-des-meres-affiche.jpg` |
+| Boîte gourmande, Fête des mères | **12 €** | idem |
+
+Une fiche `mariages.net` annonce « à partir de 8 € », mais l'unité n'est pas
+précisée (par part ? par invité ?). **Non repris sur le site** tant que ce n'est
+pas confirmé par elle.
+
+---
+
+## Sa façon de travailler, dans ses mots
+
+Story à la une « Commander », en toutes lettres :
+
+> **Tous mes gâteaux sont recouverts de crème.**
+> **Je ne travaille pas la pâte à sucre.**
+
+C'est la correction la plus importante de tout ce relevé. Le site annonçait de
+la pâte à sucre dans le décor *et* vendait un atelier « Initiation à la pâte à
+sucre » à 95 €.
+
+Autres relevés de la même story :
+
+- « Pour toute commande, **je conseille au plus tard 2 semaines à l'avance**.
+  Même si le délai est plus court, n'hésitez pas à **tenter votre chance** ! Je
+  ferai toujours de mon mieux pour vous aider. »
+- « **Commande validée après confirmation** (selon disponibilités). »
+- « Je m'adapte à vos envies, à vos thèmes et à vos couleurs pour un résultat
+  unique. »
+- Ce qu'elle demande pour chiffrer, dans cet ordre : **nombre de parts · thème
+  ou occasion · date souhaitée · saveurs (si connues) · allergies éventuelles**.
+  C'est devenu l'ordre des champs du formulaire WhatsApp.
+
+---
+
+## Le guide d'instruction
+
+Story à la une « Info ». Personne d'autre dans la zone n'écrit ça, et c'est
+devenu une section entière du site (`components/BonASavoir.tsx`) : climatisation
+avant de venir, gâteau **au sol côté passager**, boîte **tenue par le bas**,
+chemin le plus court, frigo avant et après, **une heure maximum à l'air libre**.
+La story se termine par une clause de non-responsabilité si le guide n'est pas
+respecté.
+
+## Les allergènes
+
+Story à la une « Allergènes ». Sur les quatorze à déclaration obligatoire,
+**sept sont manipulés dans l'atelier** : gluten, œufs, arachides, soja, lait,
+fruits à coque, graines de sésame. Accompagnés de : « Si vous avez une allergie
+ou une intolérance, n'hésitez pas à m'en informer lors de votre commande. Je
+ferai mon possible pour vous conseiller. »
+
+---
+
+## Son histoire, publiée par elle
+
+Post « Qui suis-je ? L'histoire derrière Ma bulle en sucre », 9 octobre 2025.
+C'est la matière qui manquait au site — le portrait précédent parlait d'un mur
+peint en vert d'eau qu'on ne trouve dans aucune de ses publications.
+
+- Katty, **maman de deux garçons** (un ado et un mini), mariée.
+- L'aventure commence dans sa cuisine, avec les gâteaux et biscuits de son aîné.
+- **« Suite à quelques soucis de santé, la pâtisserie est devenue ma thérapie,
+  mon échappatoire pour éviter de penser. »**
+- **Plus de dix ans chez Maisons du Monde**, qui accepte sa demande de réduction
+  du temps de travail. Elle jongle entre son poste, son bébé n° 2 et une reprise
+  des cours : **diplôme obtenu du premier coup, avec mention**.
+- Prête à se lancer en complémentaire… **en janvier de l'année Covid**.
+- **Ils vendent leur maison pour en acheter une autre, conçue pour intégrer son
+  atelier professionnel.** Puis congé sans solde d'un an. Le grand saut.
+- Crédit de la photo du post : **« Comme un Coquelicot »** — c'est le fichier à
+  demander pour la bannière.
+
+---
+
+## Horaires réels
+
+Relevés sur sa fiche Google, **mis à jour par elle il y a sept semaines**.
+
+| Jour | |
+| --- | --- |
+| Lundi | Fermé |
+| Mardi — Vendredi | 9h — 17h |
+| Samedi | 10h — 12h |
+| Dimanche | Fermé |
+
+---
+
+## Deux détails qui comptent
+
+- L'adresse s'écrit **Rue Wérihet**, avec l'accent — commune d'Oupeye, Pages
+  d'or, et ses propres affiches d'atelier sont d'accord. Le site écrivait
+  « Werihet ».
+- **Facebook : 9 128 abonnés**, contre 1 955 sur Instagram. L'audience réelle
+  est près de cinq fois celle qu'on croyait. La page elle-même reste inaccessible
+  (checkpoint de vérification d'identité sur le compte connecté), mais le chiffre
+  est visible depuis les résultats de recherche.
+
+---
+
+## Ce que le second passage a corrigé
+
+| Le site disait | La réalité |
+| --- | --- |
+| « Pâte à sucre, crème au beurre, drip… » | **Crème uniquement. Pas de pâte à sucre.** |
+| Atelier « Initiation à la pâte à sucre », 95 € | N'existe pas |
+| Atelier enfants « dès 35 € » | **60 € par enfant** |
+| Gâteaux « dès 60 € / dès 95 € », wedding cakes « dès 180 € / dès 280 € » | Inventés — elle ne publie aucun prix de gâteau |
+| Délai « 2 à 3 semaines » | **2 semaines**, et elle invite à tenter plus court |
+| Horaires « sur rendez-vous / retraits le samedi » | Ma–Ve 9h–17h, Sa 10h–12h |
+| « Rue Werihet » | **Rue Wérihet** |
+| Trois dates d'atelier à l'agenda | Aucune n'existait — agenda vidé, voir `content/LISEZ-MOI-ateliers.md` |
+| Prix de saison (Halloween, Noël, Pâques, Fête des pères) | Inventés — passés en « sur devis ». Seule la **Fête des mères** est authentique (18 € / 12 €, conformes à son affiche) |
+
 ---
 
 ## La personne

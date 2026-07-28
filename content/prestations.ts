@@ -17,8 +17,13 @@ export type Prestation = {
   dossierPhotos: string;
   /* Ce que comprend la prestation. */
   points: { titre: string; texte: string }[];
-  /* Repères de prix — volontairement fourchettes, pas tarifs fermes. */
+  /* Les tarifs qu'elle publie elle-même, et rien d'autre.
+     Un prix qui n'apparaît pas dans une de ses publications
+     n'a pas sa place ici : mieux vaut la ligne « sur devis »,
+     qui est de toute façon son vrai fonctionnement. */
   reperes?: { libelle: string; prix: string }[];
+  /* La phrase qui accompagne les repères, propre à l'univers. */
+  motPrix?: string;
   /* Objet du message WhatsApp pré-rempli depuis cette page. */
   sujetDemande: string;
 };
@@ -45,100 +50,98 @@ export const prestations: Prestation[] = [
           "Génoise vanille, chocolat, spéculoos, citron, fruits rouges. Les garnitures s'accordent au reste.",
       },
       {
-        titre: "Le décor",
+        titre: "Le décor, à la crème",
         texte:
-          "Pâte à sucre, crème au beurre, drip, fleurs fraîches ou modelages : selon le rendu que vous cherchez.",
+          "Tous mes gâteaux sont recouverts de crème — je ne travaille pas la pâte à sucre. Drip, fleurs, modelages et lettrages se posent dessus, selon le rendu que vous cherchez.",
       },
       {
         titre: "Le retrait",
         texte:
-          "À l'atelier de Hermalle-sous-Argenteau, dans une boîte prévue pour le transport. Livraison possible sur demande.",
+          "À l'atelier de Hermalle-sous-Argenteau, dans une boîte prévue pour le transport. Je vous donne le guide pour qu'il arrive intact.",
       },
     ],
+    /* Les formules anniversaire sont les seuls tarifs qu'elle
+       publie (Instagram, 12 janvier). Le reste se chiffre après
+       échange — c'est littéralement ce qu'elle écrit. */
     reperes: [
-      { libelle: "Gâteau 8 à 10 parts", prix: "dès 60 €" },
-      { libelle: "Gâteau 15 à 20 parts", prix: "dès 95 €" },
-      { libelle: "Number cake", prix: "dès 45 €" },
-      { libelle: "Cupcakes décorés", prix: "dès 2,50 € pièce" },
+      { libelle: "Sachet anniversaire par enfant", prix: "5 €" },
+      { libelle: "Box gourmande à composer", prix: "sur mesure" },
+      { libelle: "Personnalisation ou thème de la box", prix: "+ 5 €" },
+      { libelle: "Gâteau sur mesure", prix: "sur devis" },
     ],
+    motPrix:
+      "Un gâteau sur mesure se chiffre après notre échange : le prix dépend du nombre de parts, du décor et du temps de travail. Le devis est gratuit et sans engagement.",
     sujetDemande: "un gâteau sur mesure",
   },
   {
     slug: "mariages",
     nom: "Mariages",
     resume:
-      "Wedding cakes et sweet tables, accordés à votre décoration jusque dans le détail.",
+      "Pièce montée, buffet de desserts, ou les deux — construits avec vous, en harmonie avec votre journée.",
     titre: "Le gâteau du grand jour",
     intro:
-      "Un wedding cake se prépare longtemps à l'avance et se goûte avant de se commander. Je vous reçois pour une dégustation, on cale les parfums, la hauteur, les fleurs et la façon dont il s'inscrit dans votre décoration. Le jour J, je livre et j'installe moi-même la pièce sur place.",
+      "Je vous accompagne dans la création de votre gâteau de mariage. Nous échangeons ensemble sur votre projet — style, couleurs, nombre de parts — et je vous conseille pour créer un gâteau en parfaite harmonie avec votre mariage. Une dégustation est proposée pour choisir vos saveurs.",
     dossierPhotos: "mariages",
     points: [
       {
+        titre: "Le rendez-vous",
+        texte:
+          "On échange sur votre projet : le style, les couleurs, le nombre de parts. Je vous conseille pour que le gâteau s'accorde vraiment à votre journée.",
+      },
+      {
         titre: "La dégustation",
         texte:
-          "Un moment à deux, à l'atelier, pour choisir les parfums en connaissance de cause.",
+          "Une dégustation est proposée pour choisir vos saveurs en connaissance de cause, plutôt que sur une liste.",
       },
       {
-        titre: "L'accord décoratif",
+        titre: "Entièrement personnalisé",
         texte:
-          "Teintes, fleurs, textures : le gâteau reprend les codes de votre décoration plutôt que de s'y ajouter.",
+          "Chaque projet est construit selon vos envies, votre thème et votre univers. Recouvert de crème, comme tout ce qui sort d'ici.",
       },
       {
-        titre: "La sweet table",
+        titre: "La pièce montée ou le buffet",
         texte:
-          "Macarons, verrines, cake pops et mignardises pour prolonger le dessert tout au long de la soirée.",
-      },
-      {
-        titre: "La livraison",
-        texte:
-          "Transport réfrigéré et installation sur place, pour que la pièce arrive exactement comme prévu.",
+          "Une pièce montée, un buffet de desserts, ou les deux : cupcakes, desserts individuels et montage du stand le jour J.",
       },
     ],
-    reperes: [
-      { libelle: "Wedding cake 2 étages", prix: "dès 180 €" },
-      { libelle: "Wedding cake 3 étages", prix: "dès 280 €" },
-      { libelle: "Sweet table", prix: "dès 6 € par invité" },
-      { libelle: "Dégustation", prix: "offerte si commande" },
-    ],
-    sujetDemande: "un wedding cake ou une sweet table",
+    motPrix:
+      "Un gâteau de mariage se chiffre projet par projet, selon le nombre de parts, la hauteur et le décor. Premier contact par WhatsApp, puis on se voit.",
+    sujetDemande: "un wedding cake ou un buffet de desserts",
   },
   {
     slug: "ateliers",
     nom: "Ateliers gourmands",
     resume:
-      "Des petits groupes, des vraies techniques, et tout le monde repart avec ses créations.",
-    titre: "On met les mains dans la farine",
+      "Une après-midi, des enfants, et tout le monde repart avec ce qu'il a fait.",
+    titre: "Je prends vos enfants pour une après-midi",
     intro:
-      "J'anime des ateliers en petit comité, six à dix personnes maximum, parce qu'au-delà on ne peut plus vraiment corriger les gestes de chacun. Enfants, adultes, ou les deux ensemble. Le matériel est fourni, les tabliers aussi, et chacun repart avec ce qu'il a fait.",
+      "Mes ateliers sont pour les enfants, et ils durent une après-midi. On réalise des cupcakes et des meringues, on décore, et chaque enfant repart avec toutes ses créations. Un moment gourmand, créatif et plein de bonne humeur — pour eux, et pour vous une après-midi détente.",
     dossierPhotos: "ateliers",
     points: [
       {
-        titre: "Petits groupes",
+        titre: "Uniquement pour les enfants",
         texte:
-          "Six à dix participants selon l'atelier, pour que chacun ait vraiment de l'attention.",
+          "C'est leur atelier, pas celui des parents. Je les prends en charge de treize heures à seize heures trente.",
       },
       {
-        titre: "Tout est fourni",
+        titre: "Cupcakes et meringues",
         texte:
-          "Ingrédients, matériel, tabliers et boîtes pour ramener les créations à la maison.",
+          "Réalisation, décoration gourmande et créativité. Les mêmes gestes que ceux de l'atelier, à leur échelle.",
       },
       {
-        titre: "Anniversaires-ateliers",
+        titre: "Ils repartent avec tout",
         texte:
-          "Une formule clé en main pour les enfants : atelier, goûter et gâteau d'anniversaire compris.",
+          "Chaque enfant rentre avec toutes ses créations. C'est la partie qu'ils préfèrent, et de loin.",
       },
       {
-        titre: "Sur mesure",
+        titre: "À l'atelier",
         texte:
-          "Team building, EVJF, groupe d'amies : on construit l'atelier autour de votre envie.",
+          "Rue Wérihet 4, à Hermalle-sous-Argenteau. Réservations et infos par WhatsApp.",
       },
     ],
-    reperes: [
-      { libelle: "Atelier enfants", prix: "dès 35 €" },
-      { libelle: "Atelier adultes", prix: "dès 45 €" },
-      { libelle: "Journée pâte à sucre", prix: "95 €" },
-      { libelle: "Anniversaire-atelier", prix: "sur devis" },
-    ],
+    reperes: [{ libelle: "Atelier Cupcakes & Meringues", prix: "60 € par enfant" }],
+    motPrix:
+      "Le tarif comprend l'après-midi complète, treize heures à seize heures trente, et tout ce que l'enfant remporte.",
     sujetDemande: "un atelier",
   },
 ];

@@ -102,8 +102,9 @@ const ORDRE = ["gateaux", "mariages", "ateliers", "saisons"];
 
 /* Les dossiers de service : ils alimentent une place précise du
    site et n'ont rien à faire dans la galerie ni dans ses filtres.
-   « hero » porte l'image d'ouverture de l'accueil. */
-const DOSSIERS_TECHNIQUES = new Set(["hero"]);
+   « hero » porte la première vignette de la rangée d'accueil,
+   « portrait » la bannière et le portrait de Katty. */
+const DOSSIERS_TECHNIQUES = new Set(["hero", "portrait"]);
 
 export function categoriesDisponibles(): string[] {
   try {

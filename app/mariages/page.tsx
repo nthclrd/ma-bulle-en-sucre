@@ -5,9 +5,10 @@ import { CHAMPS_MARIAGE } from "@/components/DemandeWhatsapp";
 import { trouverPrestation } from "@/content/prestations";
 
 export const metadata: Metadata = {
-  title: "Wedding cakes et sweet tables",
+  title: "Gâteau de mariage et buffet de desserts",
   description:
-    "Wedding cakes et sweet tables sur mesure près de Liège : dégustation, accord avec votre décoration, livraison et installation sur place.",
+    "Pièce montée, buffet de desserts ou les deux, construits avec vous près de Liège : rendez-vous, dégustation pour choisir vos saveurs, et un gâteau accordé à votre thème et à vos couleurs.",
+  alternates: { canonical: "/mariages" },
 };
 
 export default function PageMariages() {

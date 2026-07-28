@@ -26,7 +26,7 @@ export function Footer() {
       <div className="mx-auto max-w-[73.75rem] px-5 py-20 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Marque taille={56} ton="plateau" />
+            <Marque taille={72} ton="plateau" />
 
             <p className="mt-6 max-w-[38ch] text-corps-l text-framboise-300 texte-joli">
               {site.accroche}
@@ -39,7 +39,7 @@ export function Footer() {
                 )}
                 variante="clair"
               >
-                Écrire sur WhatsApp
+                Contactez-moi sur WhatsApp
               </Plaque>
             </div>
           </div>

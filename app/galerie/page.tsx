@@ -5,9 +5,10 @@ import { categoriesDisponibles, toutesLesPhotos } from "@/lib/galerie";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Galerie",
+  title: "Galerie des créations",
   description:
-    "Les créations de Ma Bulle en Sucre : gâteaux sur mesure, wedding cakes, cupcakes, biscuits décorés et ateliers.",
+    "Gâteaux d'anniversaire, pièces montées de mariage, number cakes, cupcakes, macarons et biscuits décorés : les pièces sorties de l'atelier de Ma Bulle en Sucre, à Hermalle-sous-Argenteau.",
+  alternates: { canonical: "/galerie" },
 };
 
 export default function PageGalerie() {

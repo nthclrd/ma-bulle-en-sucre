@@ -15,11 +15,15 @@ import { Plaque } from "./Plaque";
    aucun flou, aucun fond translucide.
    ============================================================ */
 
+/* « Boutique » et non « Boutique du moment » : à la taille du
+   corps, l'intitulé long mangeait à lui seul 140 px de barre et
+   poussait le bouton hors de l'écran en 1 024 px. Le titre
+   complet reste sur la page elle-même et dans le pied de page. */
 const LIENS = [
   { href: "/gateaux", nom: "Gâteaux" },
   { href: "/mariages", nom: "Mariages" },
   { href: "/ateliers", nom: "Ateliers" },
-  { href: "/boutique", nom: "Boutique du moment" },
+  { href: "/boutique", nom: "Boutique" },
   { href: "/galerie", nom: "Galerie" },
   { href: "/contact", nom: "Contact" },
 ];
@@ -56,16 +60,19 @@ export function Nav() {
         defile || ouvert ? "border-trait" : "border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-[76px] max-w-[73.75rem] items-center justify-between gap-6 px-5 sm:px-8">
+      <nav className="mx-auto flex h-[var(--hauteur-nav)] max-w-[73.75rem] items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
           aria-label={`${site.nom} — accueil`}
           className="relative z-10 shrink-0"
         >
-          <Marque taille={44} />
+          {/* Le logo est un lavis clair sur fond clair : sous
+              48 px il se dissout. 56 px lui rend sa présence
+              sans qu'il domine la barre. */}
+          <Marque taille={56} />
         </Link>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
           {LIENS.map((lien) => {
             const actif = chemin === lien.href;
             return (
@@ -74,7 +81,7 @@ export function Nav() {
                   href={lien.href}
                   data-actif={actif}
                   aria-current={actif ? "page" : undefined}
-                  className={`lien-pose text-petit transition-colors duration-[var(--duree-vif)] ${
+                  className={`lien-pose text-corps transition-colors duration-[var(--duree-vif)] ${
                     actif
                       ? "text-framboise-700"
                       : "text-encre-doux hover:text-encre"
@@ -89,7 +96,7 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <Plaque href={messageDaccueil} className="hidden sm:inline-flex">
-            Écrire
+            Contactez-moi
           </Plaque>
 
           <button
@@ -127,7 +134,7 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24, ease: COURBE }}
-            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-fond px-5 pb-12 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[var(--hauteur-nav)] z-40 overflow-y-auto bg-fond px-5 pb-12 lg:hidden"
           >
             <ul>
               {LIENS.map((lien, i) => (
@@ -154,7 +161,7 @@ export function Nav() {
             </ul>
 
             <div className="ligne-pose pt-8">
-              <Plaque href={messageDaccueil}>Écrire sur WhatsApp</Plaque>
+              <Plaque href={messageDaccueil}>Contactez-moi sur WhatsApp</Plaque>
             </div>
           </motion.div>
         ) : null}
