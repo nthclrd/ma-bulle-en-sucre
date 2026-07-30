@@ -114,9 +114,9 @@ export default function PageContact() {
             <Bloc titre="Le délai">
               <p className="texte-joli">
                 Je conseille de me contacter au plus tard{" "}
-                {site.delaiCommande} à l&rsquo;avance. Même si le délai est plus
-                court, tentez votre chance : je ferai toujours de mon mieux pour
-                vous aider.
+                {site.delaiCommande}{" "}
+                à l&rsquo;avance. Même si le délai est plus court, tentez votre
+                chance : je ferai toujours de mon mieux pour vous aider.
               </p>
             </Bloc>
           </div>

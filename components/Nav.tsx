@@ -85,8 +85,14 @@ export function Nav() {
         >
           {/* Le logo est un lavis clair sur fond clair : sous
               48 px il se dissout. 56 px lui rend sa présence
-              sans qu'il domine la barre. */}
-          <Marque taille={56} />
+              sans qu'il domine la barre.
+
+              Sur téléphone, la barre porte trois choses au lieu
+              d'une : le disque, le nom et le bouton du menu. Le
+              disque revient donc à 44 px — le plancher de la
+              charte — pour que le menu reste dans l'écran même à
+              320 px de large. */}
+          <Marque taille={44} tailleLarge={56} />
         </Link>
 
         <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
@@ -113,9 +119,15 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Plaque href={messageDaccueil} className="hidden sm:inline-flex">
-            Contactez-moi
-          </Plaque>
+          {/* Le masquage est porté par cette enveloppe, pas par la
+              plaque : « hidden » posé sur la plaque perdait contre
+              le « inline-flex » de son style de base, et le bouton
+              restait affiché sur téléphone — il poussait alors le
+              bouton du menu hors de l'écran, et la navigation
+              devenait tout bonnement inatteignable. */}
+          <div className="hidden sm:block">
+            <Plaque href={messageDaccueil}>Contactez-moi</Plaque>
+          </div>
 
           <button
             type="button"

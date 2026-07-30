@@ -566,8 +566,12 @@ export function Film() {
                 {/* La hauteur est réservée d'avance : les cinq
                     chapitres se relaient au même endroit, et rien
                     ne doit bouger autour quand ils se relaient.
-                    Sur un écran court, elle cède au gâteau. */}
-                <ol className="film-chapitres min-h-[min(15.5rem,32svh)] shrink-0 lg:min-h-[17rem] lg:flex-1 lg:self-center">
+                    Sur un écran court, elle cède au gâteau —
+                    mais pas en dessous de 12,5 rem : les chapitres
+                    sont posés les uns sur les autres, ils ne
+                    poussent rien, et le plus long finissait par
+                    déborder sur le chapelet de pastilles. */}
+                <ol className="film-chapitres min-h-[min(15.5rem,max(12.5rem,32svh))] shrink-0 lg:min-h-[17rem] lg:flex-1 lg:self-center">
                   {chapitres.map((chapitre, i) => (
                     <li
                       key={chapitre.centre}

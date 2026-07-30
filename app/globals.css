@@ -99,8 +99,15 @@
   /* La hauteur de l'en-tête collant. Tout ce qui colle ensuite
      se cale dessous — voir components/Nav.tsx et .film-scene.
      88 px : le disque du logo est passé à 56, et il lui faut
-     16 px d'air au-dessus comme en dessous. */
-  --hauteur-nav: 88px;
+     16 px d'air au-dessus comme en dessous.
+
+     Sur téléphone le disque revient à 44 px (voir Marque.tsx) et
+     la barre le suit : 72 px. Une barre collante de 88 px prenait
+     un septième de l'écran, et elle le prenait sur toute la
+     hauteur de la page. C'est donc la mesure de téléphone qui est
+     posée ici : @theme ne connaît pas les points d'arrêt, la
+     valeur pleine est reprise dans la base. */
+  --hauteur-nav: 72px;
 
   /* ── Motion ──────────────────────────────────────────────
      Une seule courbe : le geste de la main qui dépose le
@@ -118,6 +125,13 @@
    ============================================================ */
 
 @layer base {
+  /* La barre reprend sa mesure pleine dès qu'il y a la place. */
+  @media (width >= 40rem) {
+    :root {
+      --hauteur-nav: 88px;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
@@ -289,6 +303,14 @@
 
   .film-scene {
     display: grid;
+    /* Une seule rangée, et elle ne dépasse jamais la scène.
+
+       Sans cette ligne, la rangée implicite est en « auto » : sa
+       hauteur suit celle du contenu, et le « h-full » du plateau
+       se mesurait donc sur… lui-même. Le plateau enflait au lieu
+       de tenir dans la fenêtre, et son bas — le chapelet de
+       pastilles — passait sous le bord de l'écran. */
+    grid-template-rows: minmax(0, 1fr);
   }
 
   /* La boîte du film, et donc le cadrage.
@@ -378,10 +400,22 @@
   }
 
   /* Sous le défilement, le film prend la place que lui laissent
-     le texte et le chapelet — jamais plus. Sur un écran court,
-     c'est le cadrage qui se resserre encore ; rien ne déborde. */
-  .film[data-mode="film"] .film-boite {
-    max-height: 100%;
+     le texte et le chapelet — jamais plus.
+
+     Cette place, c'est le conteneur qui la donne, par étirement.
+     Un « max-height: 100% » ne suffisait pas : la hauteur d'un
+     élément flex ne fait pas une base de pourcentage fiable, et
+     le rapport 4/5 imposait donc sa hauteur quoi qu'il arrive. Le
+     plateau débordait sous le bas de la fenêtre en emportant le
+     chapelet de pastilles — c'est-à-dire le seul moyen de
+     traverser la séquence au doigt ou au clavier. Ici, c'est le
+     cadrage qui se resserre, et rien ne sort de l'écran. */
+  @media (width < 64rem) {
+    .film[data-mode="film"] .film-boite {
+      height: auto;
+      aspect-ratio: auto;
+      align-self: stretch;
+    }
   }
 
   /* Le plafond évite qu'il devienne une colonne démesurée sur un
