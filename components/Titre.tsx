@@ -18,12 +18,18 @@ export function Titre({
   chapo,
   /* Un lien aligné à droite, sur la même ligne de pose. */
   aparte,
+  /* Une mention en petites capitales posée au-dessus du titre —
+     l'étiquette de chantier, pour l'instant. Ce n'est pas le
+     surtitre d'autrefois : il annonçait la section, celle-ci dit
+     son état. */
+  etiquette,
   /* « affiche » pour l'ouverture d'une page, « section » ailleurs. */
   rang = "section",
 }: {
   titre: ReactNode;
   chapo?: ReactNode;
   aparte?: ReactNode;
+  etiquette?: ReactNode;
   rang?: "affiche" | "section";
 }) {
   const Balise = rang === "affiche" ? "h1" : "h2";
@@ -31,6 +37,8 @@ export function Titre({
   return (
     <Pose>
       <div className="ligne-pose pt-6">
+        {etiquette ? <div className="mb-4">{etiquette}</div> : null}
+
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
           <Balise
             className={`max-w-[16ch] texte-equilibre ${

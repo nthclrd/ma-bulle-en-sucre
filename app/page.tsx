@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BandeauSaison } from "@/components/BandeauSaison";
 import { Banniere } from "@/components/Banniere";
+import { EtiquetteChantier, NoteChantier } from "@/components/Chantier";
 import { DemandeWhatsapp } from "@/components/DemandeWhatsapp";
 import { Film } from "@/components/Film";
 import { Plaque, LienPose } from "@/components/Plaque";
@@ -387,7 +388,9 @@ export default function Accueil() {
           aparte={
             <LienPose href={noteGoogle.lien}>Lire les avis sur Google</LienPose>
           }
+          etiquette={<EtiquetteChantier zone="avis" />}
         />
+        <NoteChantier zone="avis" />
 
         <ul className="mt-12">
           {temoignages.map((avis, i) => (

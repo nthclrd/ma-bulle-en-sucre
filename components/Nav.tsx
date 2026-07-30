@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { lienWhatsapp, site } from "@/content/site";
+import { pageEnChantier } from "@/content/chantier";
 import { Marque } from "./Marque";
+import { Pastille } from "./Pastille";
 import { Plaque } from "./Plaque";
 
 /* ============================================================
@@ -29,6 +31,21 @@ const LIENS = [
 ];
 
 const COURBE = [0.16, 0.84, 0.24, 1] as const;
+
+/* La pastille dorée des pages encore en chantier. Elle est
+   décorative — le mot qui suit, réservé aux lecteurs d'écran,
+   porte l'information. Elle disparaît d'elle-même quand la page
+   sort de content/chantier.ts. */
+function MarqueChantier({ href }: { href: string }) {
+  if (!pageEnChantier(href)) return null;
+
+  return (
+    <>
+      <Pastille className="bg-or-400" />
+      <span className="sr-only">— en cours</span>
+    </>
+  );
+}
 
 export function Nav() {
   const [defile, setDefile] = useState(false);
@@ -81,13 +98,14 @@ export function Nav() {
                   href={lien.href}
                   data-actif={actif}
                   aria-current={actif ? "page" : undefined}
-                  className={`lien-pose text-corps transition-colors duration-[var(--duree-vif)] ${
+                  className={`lien-pose inline-flex items-center gap-1.5 text-corps transition-colors duration-[var(--duree-vif)] ${
                     actif
                       ? "text-framboise-700"
                       : "text-encre-doux hover:text-encre"
                   }`}
                 >
                   {lien.nom}
+                  <MarqueChantier href={lien.href} />
                 </Link>
               </li>
             );
@@ -152,9 +170,10 @@ export function Nav() {
                   <Link
                     href={lien.href}
                     onClick={() => setOuvert(false)}
-                    className="block py-5 text-t2"
+                    className="flex items-center gap-2.5 py-5 text-t2"
                   >
                     {lien.nom}
+                    <MarqueChantier href={lien.href} />
                   </Link>
                 </motion.li>
               ))}

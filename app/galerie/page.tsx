@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EtiquetteChantier, NoteChantier } from "@/components/Chantier";
 import { GalerieFiltree } from "@/components/GalerieFiltree";
 import { DemandeWhatsapp, CHAMPS_LIBRE } from "@/components/DemandeWhatsapp";
 import { categoriesDisponibles, toutesLesPhotos } from "@/lib/galerie";
@@ -18,7 +19,10 @@ export default function PageGalerie() {
   return (
     <>
       <section className="mx-auto max-w-[73.75rem] px-5 pb-16 pt-16 sm:px-8 sm:pt-24">
-        <p className="text-etiquette uppercase text-encre-doux">Galerie</p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <p className="text-etiquette uppercase text-encre-doux">Galerie</p>
+          <EtiquetteChantier zone="galerie" />
+        </div>
         <h1 className="mt-6 max-w-[13ch] text-affiche texte-equilibre">
           Tout ce qui est sorti d&rsquo;ici
         </h1>
@@ -27,6 +31,7 @@ export default function PageGalerie() {
           y comme d&rsquo;une réserve d&rsquo;idées : la vôtre n&rsquo;existera
           qu&rsquo;une fois.
         </p>
+        <NoteChantier zone="galerie" />
       </section>
 
       <section className="mx-auto max-w-[73.75rem] px-5 pb-24 sm:px-8 sm:pb-32">

@@ -6,6 +6,7 @@ import { delaiCascade } from "@/lib/rythme";
 import { Titre } from "./Titre";
 import { Plaque } from "./Plaque";
 import { BulleAuTrait } from "./CadreAttente";
+import { EtiquetteChantier, NoteChantier } from "./Chantier";
 import { typoFr } from "@/lib/typo";
 import { Pastille } from "./Pastille";
 
@@ -27,7 +28,9 @@ export function ListeAteliers() {
       <Titre
         titre="Les prochaines dates"
         chapo="Les places sont comptées, et l'atelier se remplit vite. Une fois complet, je propose une nouvelle date dans les semaines qui suivent."
+        etiquette={<EtiquetteChantier zone="dates-ateliers" />}
       />
+      <NoteChantier zone="dates-ateliers" />
 
       {prochains.length === 0 ? (
         <Pose>

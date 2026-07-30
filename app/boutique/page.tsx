@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EtiquetteChantier, NoteChantier } from "@/components/Chantier";
 import { DemandeWhatsapp, CHAMPS_LIBRE } from "@/components/DemandeWhatsapp";
 import { Pastille } from "@/components/Pastille";
 import { Plaque } from "@/components/Plaque";
@@ -32,9 +33,12 @@ export default function PageBoutique() {
   return (
     <>
       <section className="mx-auto max-w-[73.75rem] px-5 pb-16 pt-16 sm:px-8 sm:pt-24">
-        <p className="text-etiquette uppercase text-encre-doux">
-          Boutique du moment
-        </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <p className="text-etiquette uppercase text-encre-doux">
+            Boutique du moment
+          </p>
+          <EtiquetteChantier zone="boutique" />
+        </div>
         <h1 className="mt-6 max-w-[14ch] text-affiche texte-equilibre">
           Ce qui ne dure qu&rsquo;une saison
         </h1>
@@ -43,6 +47,7 @@ export default function PageBoutique() {
           créations n&rsquo;existent que pendant leur fenêtre — après, il faut
           attendre l&rsquo;année suivante.
         </p>
+        <NoteChantier zone="boutique" />
       </section>
 
       {affiche ? (
